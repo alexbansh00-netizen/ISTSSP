@@ -1,0 +1,2468 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Психодиагностическое исследование</title>
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root,[data-theme="light"]{
+      --text-sm:clamp(.9rem,.84rem + .28vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+      --text-lg:clamp(1.18rem,1.04rem + .65vw,1.55rem);
+
+      --space-2:.5rem;
+      --space-3:.75rem;
+      --space-4:1rem;
+      --space-5:1.25rem;
+      --space-6:1.5rem;
+      --space-8:2rem;
+
+      --color-bg:#f7f6f2;
+      --color-surface:#f9f8f5;
+      --color-surface-2:#fbfbf9;
+      --color-surface-offset:#f3f0ec;
+      --color-border:#d4d1ca;
+      --color-text:#28251d;
+      --color-text-muted:#6f6c66;
+      --color-primary:#01696f;
+      --color-primary-hover:#0c4e54;
+
+      --radius-md:.5rem;
+      --radius-lg:.75rem;
+      --radius-xl:1rem;
+
+      --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:0 8px 24px rgba(0,0,0,.08);
+
+      --font-body:'Satoshi',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    }
+
+    [data-theme="dark"]{
+      --color-bg:#171614;
+      --color-surface:#1c1b19;
+      --color-surface-2:#201f1d;
+      --color-surface-offset:#1d1c1a;
+      --color-border:#393836;
+      --color-text:#cdccca;
+      --color-text-muted:#9d9992;
+      --color-primary:#4f98a3;
+      --color-primary-hover:#227f8b;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      min-height:100vh;
+      font-family:var(--font-body);
+      font-size:var(--text-base);
+      line-height:1.55;
+      background:var(--color-bg);
+      color:var(--color-text);
+    }
+
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer;border:none;background:none}
+
+    .app{
+      max-width:720px;
+      margin:0 auto;
+      padding:var(--space-8) var(--space-4);
+    }
+
+    .panel{
+      background:var(--color-surface);
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow-sm);
+      padding:var(--space-6);
+    }
+
+    .title{
+      font-size:var(--text-lg);
+      margin-bottom:var(--space-4);
+    }
+
+    .text{margin-bottom:var(--space-3)}
+    .muted{color:var(--color-text-muted);font-size:var(--text-sm)}
+
+    .checkbox-row{
+      display:flex;
+      align-items:flex-start;
+      gap:var(--space-3);
+      margin-top:var(--space-4);
+    }
+
+    .actions{
+      display:flex;
+      justify-content:flex-end;
+      gap:var(--space-3);
+      margin-top:var(--space-6);
+    }
+
+    .btn{
+      padding:.7rem 1.3rem;
+      border-radius:999px;
+      border:1px solid var(--color-border);
+      background:var(--color-surface-2);
+    }
+
+    .btn-primary{
+      background:var(--color-primary);
+      border-color:var(--color-primary);
+      color:#fff;
+    }
+
+    .btn-primary:disabled{
+      opacity:.5;
+      cursor:not-allowed;
+    }
+
+    .btn-primary:not(:disabled):hover{
+      background:var(--color-primary-hover);
+    }
+
+    .field{
+      display:grid;
+      gap:.4rem;
+      margin-bottom:var(--space-4);
+    }
+
+    .field label{
+      font-size:var(--text-sm);
+      font-weight:600;
+    }
+
+    .field input,
+    .field select{
+      padding:.7rem 1rem;
+      border-radius:var(--radius-md);
+      border:1px solid var(--color-border);
+      background:var(--color-surface-2);
+    }
+
+    .error{
+      margin-top:var(--space-3);
+      font-size:var(--text-sm);
+      color:#a12c7b;
+    }
+
+    .screen{display:none}
+    .screen.active{display:block}
+
+    .scale-card{
+      margin-top:var(--space-5);
+      padding:var(--space-5);
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);
+      background:var(--color-surface-2);
+    }
+
+    .scale-title{
+      font-size:var(--text-base);
+      margin-bottom:var(--space-2);
+    }
+
+    .likert{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:var(--space-2);
+    }
+
+    .likert-option{position:relative}
+    .likert-option input{position:absolute;opacity:0;inset:0}
+
+    .likert-option label{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:.8rem .3rem;
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-md);
+      background:var(--color-surface);
+      cursor:pointer;
+    }
+
+    .likert-option input:checked + label{
+      background:var(--color-primary);
+      border-color:var(--color-primary);
+      color:#fff;
+    }
+
+    .scale-labels{
+      display:flex;
+      justify-content:space-between;
+      gap:var(--space-4);
+      margin-top:var(--space-3);
+      font-size:var(--text-sm);
+      color:var(--color-text-muted);
+    }
+
+    .subtest-grid{
+      display:grid;
+      gap:var(--space-4);
+    }
+
+    .subtest-item{
+      padding:var(--space-4);
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-md);
+      background:var(--color-surface);
+    }
+
+    .subtest-item-head{
+      font-size:var(--text-sm);
+      color:var(--color-text-muted);
+      margin-bottom:var(--space-2);
+    }
+
+    .subtest-row{
+      display:grid;
+      grid-template-columns:1fr minmax(120px,160px);
+      gap:var(--space-4);
+      align-items:center;
+    }
+
+    .subtest-seq{
+      font-weight:600;
+      line-height:1.45;
+    }
+
+    .subtest-answer{
+      width:100%;
+      padding:.7rem .9rem;
+      border-radius:var(--radius-md);
+      border:1px solid var(--color-border);
+      background:var(--color-surface-2);
+    }
+
+    .choice-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:var(--space-2);
+      margin-top:var(--space-3);
+    }
+
+    .choice-btn{
+      padding:.65rem .8rem;
+      border-radius:var(--radius-md);
+      border:1px solid var(--color-border);
+      background:var(--color-surface-2);
+      text-align:left;
+    }
+
+    .choice-btn.selected{
+      background:var(--color-primary);
+      border-color:var(--color-primary);
+      color:#fff;
+    }
+
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:var(--space-4);
+      margin-bottom:var(--space-4);
+      flex-wrap:wrap;
+    }
+
+    .timer{
+      padding:.65rem 1rem;
+      border-radius:999px;
+      border:1px solid var(--color-border);
+      background:var(--color-surface-2);
+      font-variant-numeric:tabular-nums;
+    }
+
+    .final-block{
+      display:grid;
+      gap:var(--space-3);
+    }
+
+    pre{
+      white-space:pre-wrap;
+      word-break:break-word;
+      background:var(--color-surface-2);
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-md);
+      padding:var(--space-4);
+      font-size:.9rem;
+    }
+
+
+    .big-download{
+      width:100%;
+      justify-content:center;
+      font-size:1rem;
+      padding:1rem 1.4rem;
+      border-radius:1rem;
+      font-weight:700;
+    }
+
+    .results-grid{
+      display:grid;
+      gap:var(--space-4);
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      margin-top:var(--space-4);
+    }
+
+    .method-card{
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);
+      background:var(--color-surface-2);
+      padding:var(--space-4);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .method-card h3{
+      margin-bottom:var(--space-3);
+      font-size:var(--text-base);
+    }
+
+    .scale-chip{
+      width:100%;
+      text-align:left;
+      padding:.8rem .9rem;
+      border:1px solid var(--color-border);
+      border-radius:var(--radius-md);
+      background:var(--color-surface);
+      margin-bottom:var(--space-2);
+    }
+
+    .scale-chip strong{display:block;margin-bottom:.15rem;}
+    .scale-chip small{display:block;color:var(--color-text-muted);}
+
+    dialog.scale-dialog{
+      width:min(720px, calc(100vw - 2rem));
+      border:none;
+      border-radius:1rem;
+      padding:0;
+      box-shadow:var(--shadow-md);
+      background:var(--color-surface);
+      color:var(--color-text);
+    }
+
+    dialog.scale-dialog::backdrop{background:rgba(0,0,0,.4);}
+
+    .dialog-body{padding:var(--space-6);display:grid;gap:var(--space-3);}
+    .dialog-close{align-self:start;justify-self:end;border:1px solid var(--color-border);padding:.5rem .8rem;border-radius:999px;background:var(--color-surface-2);}
+
+    @media (max-width:640px){
+      .subtest-row{grid-template-columns:1fr}
+      .choice-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- CONSENT -->
+    <section id="screen-consent" class="panel screen active">
+      <h1 class="title">Информированное согласие</h1>
+      <p class="text">Вы приглашены принять участие в психологическом исследовании научного коллектива Санкт-Петербургского государственного университета и Санкт-Петербургского государственного института психологии и социальной работы.</p>
+<p class="text">Исследование направленно на выявление взаимосвязей между личностными характеристиками и интеллектуальными функциями.</p>
+<p class="text">Вам нужно будет выполнить 8 заданий. Примерное время выполнения - 40 минут.</p>
+<p class="text">Перед началось постарайтесь создать себе тихую, спокойную обстановку, чтобы не отвлекаться во время выполнения заданий.</p>
+<p class="text">После окончания работы скачайте excel-файл с результатами и отправьте его исследователю: Банщиков Александр Витальевич, e-mail: <a href="mailto:a.banshchikov@spbu.ru">a.banshchikov@spbu.ru</a> либо тому, кто Вам передал ссылку на исследование. Также Вы можете запросить обратную связь с индивидуальной интерпретацией результатов.</p>
+<p class="text">Участие является безвозмездным. Вы можете отказаться от участия в любой момент.</p>
+<p class="text">Все полученные данные будут обработаны и представлены только в обезличенном виде, без указания ваших персональных данных.</p>
+      <p class="muted">
+        Поставьте галочку ниже, если вы прочитали текст информированного согласия и согласны принять
+        участие в исследовании.
+      </p>
+      <div class="checkbox-row">
+        <input type="checkbox" id="consentCheck" />
+        <label for="consentCheck">
+          Я прочитал(а) информированное согласие и согласен(на) участвовать в исследовании.
+        </label>
+      </div>
+      <div id="consentError" class="error" style="display:none;">Чтобы продолжить, поставьте галочку согласия.</div>
+      <div class="actions">
+        <button id="consentNext" class="btn btn-primary" type="button" disabled>Далее</button>
+      </div>
+    </section>
+
+    <!-- DEMOGRAPHICS -->
+    <section id="screen-demographics" class="panel screen">
+      <h1 class="title">Демографическая анкета</h1>
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Пожалуйста, заполните поля ниже. Вы можете указать ФИО или никнейм в качестве идентификатора.
+      </p>
+      <div class="field">
+        <label for="participantId">Идентификатор (ФИО или никнейм)</label>
+        <input id="participantId" type="text" placeholder="Например, Иван Иванов или cool_nickname" />
+      </div>
+      <div class="field">
+        <label for="gender">Пол</label>
+        <select id="gender">
+          <option value="">Выберите вариант</option>
+          <option value="male">Мужской</option>
+          <option value="female">Женский</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="age">Возраст</label>
+        <input id="age" type="number" min="14" max="90" placeholder="Например, 25" />
+      </div>
+      <div id="demoError" class="error" style="display:none;">Заполните все поля, чтобы продолжить.</div>
+      <div class="actions">
+        <button id="demoNext" class="btn btn-primary" type="button" disabled>Далее</button>
+      </div>
+    </section>
+
+    <!-- AFFECT INTRO -->
+    <section id="screen-affect-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Вам будет предъявлен список различных видов деятельности и ситуаций из повседневной жизни.</p>
+      <p class="text">Ваша задача — оценить каждую ситуацию по двум параметрам.</p>
+      <p class="text">Насколько полезной / выгодной вы считаете эту деятельность для человека.</p>
+      <p class="text">Используйте шкалу от 1 до 7, где 1 — совсем не полезно, 7 — очень полезно.</p>
+      <p class="text">Насколько рискованной вы считаете эту деятельность.</p>
+      <p class="text">Используйте шкалу от 1 до 7, где 1 — совсем не рискованно, 7 — крайне рискованно.</p>
+      <p class="text">Здесь нет правильных или неправильных ответов — нас интересует ваше субъективное мнение.</p>
+      <div class="actions">
+        <button id="startAffect" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- AFFECT TRIAL -->
+    <section id="screen-affect-trial" class="panel screen">
+      <div class="muted" id="trialCounter" style="margin-bottom:var(--space-3);"></div>
+      <h1 class="title" id="phenomenonTitle"></h1>
+
+      <div class="scale-card">
+        <h2 class="scale-title">ПОЛЬЗА</h2>
+        <p class="muted" style="margin-bottom:var(--space-3);">Насколько это полезно для человека или общества?</p>
+        <div class="likert" id="benefitScale"></div>
+        <div class="scale-labels">
+          <span>Совсем не полезно</span>
+          <span>Очень полезно</span>
+        </div>
+      </div>
+
+      <div class="scale-card">
+        <h2 class="scale-title">РИСК</h2>
+        <p class="muted" style="margin-bottom:var(--space-3);">Насколько это рискованно или потенциально вредно?</p>
+        <div class="likert" id="riskScale"></div>
+        <div class="scale-labels">
+          <span>Совсем не рискованно</span>
+          <span>Очень рискованно</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="trialNext" class="btn btn-primary" type="button" disabled>Далее</button>
+      </div>
+    </section>
+
+    <!-- INTELLECT INTRO -->
+    <section id="screen-intellect-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Сейчас Вы будете работать с тестом, задания которого предназначены для оценки уровня развития различных интеллектуальных способностей.</p>
+      <p class="text">Каждая группа заданий будет предваряться инструкцией и разбором примера.</p>
+      <div class="actions">
+        <button id="intellectIntroNext" class="btn btn-primary" type="button">Далее</button>
+      </div>
+    </section>
+
+    <!-- SUBTEST 6 INTRO -->
+    <section id="screen-subtest6-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Далее Вам будут предложены числовые ряды. Нужно определить закономерность и вычислить число, которое должно стоять вместо знака вопроса.</p>
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 1</h2>
+        <p class="text">2, 4, 6, 8, 10, 12, 14, ?</p>
+        <p class="text"><strong>Ответ: 16.</strong> Каждое следующее число больше предыдущего на 2.</p>
+      </div>
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 2</h2>
+        <p class="text">9, 7, 10, 8, 11, 9, 12, ?</p>
+        <p class="text"><strong>Ответ: 10.</strong> Последовательность операций чередуется: -2, +3, -2, +3.</p>
+      </div>
+      <p class="text">На выполнение этих заданий отводится 10 минут.</p>
+      <div class="actions">
+        <button id="subtest6Start" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- SUBTEST 6 RUN -->
+    <section id="screen-subtest6-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">Числовые ряды</h1>
+        <div class="timer" id="subtest6Timer" aria-live="polite">10:00</div>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Выполняйте задания в отведённое время. После окончания времени появится сообщение и кнопка завершения этапа.
+      </p>
+
+      <div id="subtest6TaskPlaceholder" class="scale-card" style="margin-top:0;">
+        <p class="text" style="margin-bottom:var(--space-4);">
+          Введите ответ к каждому числовому ряду в поле рядом с заданием.
+        </p>
+        <div id="subtest6Tasks" class="subtest-grid"></div>
+        <div class="actions" style="margin-top:var(--space-4);">
+          <button id="subtest6FinishActive" class="btn btn-primary" type="button">Завершить этап</button>
+        </div>
+      </div>
+
+      <div id="subtest6TimeoutMessage" class="scale-card" style="display:none;">
+        <h2 class="scale-title">Этап завершён</h2>
+        <p class="text" id="subtest6StatusText">Ответы сохранены.</p>
+        <div class="actions" style="margin-top:var(--space-4);">
+          <button id="subtest6Finish" class="btn btn-primary" type="button">Далее</button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- IST2 INTRO -->
+    <section id="screen-subtest2-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Суть заданий, которые Вам будут предложены, состоит в том, что в ряду из пяти слов надо будет выделить «лишнее», не подходящее по смыслу к остальным четырем словам.</p>
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 1</h2>
+        <p class="text">1. стол; 2. стул; 3. синица; 4. шкаф; 5. кровать.</p>
+        <p class="text"><strong>Ответ: 3.</strong> Четыре слова подходят друг к другу, как предметы мебели, а слово «синица» является лишним.</p>
+      </div>
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 2</h2>
+        <p class="text">1. сидеть; 2. лежать; 3. стоять; 4. идти; 5. стоять на коленях.</p>
+        <p class="text"><strong>Ответ: 4.</strong> Четыре слова характеризуют неподвижность, а слово «идти» связано с движением.</p>
+      </div>
+      <p class="text">Заданий такого типа будет 20. Номер лишнего слова нужно выбрать для каждого задания.</p>
+      <p class="text">На выполнение задания отводится 6 минут.</p>
+      <div class="actions">
+        <button id="subtest2Start" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- IST2 RUN -->
+    <section id="screen-subtest2-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">Исключение слова</h1>
+        <div class="timer" id="subtest2Timer" aria-live="polite">06:00</div>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Выберите номер слова, которое является лишним в каждом ряду.
+      </p>
+
+      <div id="subtest2TaskPlaceholder" class="scale-card" style="margin-top:0;">
+        <div id="subtest2Tasks" class="subtest-grid"></div>
+        <div class="actions">
+          <button id="subtest2FinishActive" class="btn btn-primary" type="button">Завершить этап</button>
+        </div>
+      </div>
+
+      <div id="subtest2TimeoutMessage" class="scale-card" style="display:none;">
+        <h2 class="scale-title">Этап завершён</h2>
+        <p class="text" id="subtest2StatusText">Ответы сохранены.</p>
+        <div class="actions">
+          <button id="subtest2Finish" class="btn btn-primary" type="button">Далее</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IST3 INTRO -->
+    <section id="screen-subtest3-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Нужно понять правило, которым связаны первые два слова, и использовать его, чтобы к третьему слову подобрать подходящее из пяти предложенных ниже.</p>
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 1</h2>
+        <p class="text">Лес - деревья = луг - ?</p>
+        <p class="text">1. сено; 2. куст; 3. корм; 4. трава; 5. пастбище.</p>
+        <p class="text"><strong>Ответ: 4.</strong> В лесу растут деревья, на лугу растёт трава.</p>
+      </div>
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 2</h2>
+        <p class="text">Тёмный - светлый = мокрый - ?</p>
+        <p class="text">1. влажный; 2. дождливый; 3. пасмурный; 4. солнечный; 5. сухой.</p>
+        <p class="text"><strong>Ответ: 5.</strong> Здесь используются антонимы.</p>
+      </div>
+      <p class="text">На выполнение этого блока отводится 7 минут.</p>
+      <div class="actions">
+        <button id="subtest3Start" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- IST3 RUN -->
+    <section id="screen-subtest3-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">Аналогии</h1>
+        <div class="timer" id="subtest3Timer" aria-live="polite">07:00</div>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Выберите подходящий вариант ответа для каждого задания.
+      </p>
+
+      <div id="subtest3TaskPlaceholder" class="scale-card" style="margin-top:0;">
+        <div id="subtest3Tasks" class="subtest-grid"></div>
+        <div class="actions">
+          <button id="subtest3FinishActive" class="btn btn-primary" type="button">Завершить этап</button>
+        </div>
+      </div>
+
+      <div id="subtest3TimeoutMessage" class="scale-card" style="display:none;">
+        <h2 class="scale-title">Этап завершён</h2>
+        <p class="text" id="subtest3StatusText">Ответы сохранены.</p>
+        <div class="actions">
+          <button id="subtest3Finish" class="btn btn-primary" type="button">Далее</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IST4 INTRO -->
+    <section id="screen-subtest4-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">
+        Нужно из шести слов выбрать два таких, которые можно объединить, так как они однородны,
+        относятся к одной классификационной группе и могут быть подведены под одно более общее понятие.
+      </p>
+      <p class="text">
+        Между выбранными словами не должно быть функциональных или причинно-следственных связей.
+      </p>
+
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 1</h2>
+        <p class="text">1. нож; 2. яблоко; 3. газета; 4. хлеб; 5. сигара; 6. браслет.</p>
+        <p class="text"><strong>Ответ: 24.</strong> «Яблоко» и «хлеб» относятся к группе «продукты питания».</p>
+      </div>
+
+      <div class="scale-card">
+        <h2 class="scale-title">Пример 2</h2>
+        <p class="text">1. трава; 2. рожь; 3. пирог; 4. мука; 5. пшеница; 6. дерево.</p>
+        <p class="text"><strong>Ответ: 25.</strong> «Рожь» и «пшеница» относятся к группе «зерновые растения».</p>
+      </div>
+
+      <p class="text">Номера выбранных слов записываются подряд, без пробела и запятой, например: 24.</p>
+      <p class="text">Временное ограничение — 8 минут.</p>
+
+      <div class="actions">
+        <button id="subtest4Start" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- IST4 RUN -->
+    <section id="screen-subtest4-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">Классификация слов</h1>
+        <div class="timer" id="subtest4Timer" aria-live="polite">08:00</div>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Для каждого задания выберите ровно два слова, которые относятся к одной классификационной группе.
+      </p>
+
+      <div id="subtest4TaskPlaceholder" class="scale-card" style="margin-top:0;">
+        <div id="subtest4Tasks" class="subtest-grid"></div>
+        <div class="actions">
+          <button id="subtest4FinishActive" class="btn btn-primary" type="button">Завершить этап</button>
+        </div>
+      </div>
+
+      <div id="subtest4TimeoutMessage" class="scale-card" style="display:none;">
+        <h2 class="scale-title">Этап завершён</h2>
+        <p class="text" id="subtest4StatusText">Ответы сохранены.</p>
+        <div class="actions">
+          <button id="subtest4Finish" class="btn btn-primary" type="button">Далее</button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- SAMOAL INTRO -->
+    <section id="screen-samoal-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Ниже будут предложены пары утверждений. В каждом пункте выберите тот вариант — «а» или «б» — который в большей степени соответствует вам.</p>
+      
+      <div class="actions">
+        <button id="samoalStart" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- SAMOAL RUN -->
+    <section id="screen-samoal-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">САМОАЛ</h1>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Для каждого пункта выберите один вариант ответа.
+      </p>
+
+      <div id="samoalTasks" class="subtest-grid"></div>
+
+      <div class="actions">
+        <button id="samoalFinish" class="btn btn-primary" type="button">Завершить методику</button>
+      </div>
+    </section>
+
+
+
+    <!-- COPING INTRO -->
+    <section id="screen-coping-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Вам будет предложен ряд утверждений, касающихся особенностей Вашего поведения в затруднительных ситуациях. Прочитав каждое из утверждений, решите, верно оно по отношению к Вам или нет.</p>
+      <p class="text">Вы можете выбрать четыре варианта ответа на этот вопрос в зависимости от того, насколько часто Вы используете указанный в утверждении способ поведения: 0 – «никогда», 1 – «редко», 2 – «иногда», 3 – «часто»». Выбранный Вами ответ отметьте в соответствующей графе опросного листа.</p>
+      <p class="text">Будьте внимательны и старайтесь отвечать искренне. Правильных и неправильных («плохих» и «хороших») ответов здесь нет.</p>
+      <div class="actions">
+        <button id="copingStart" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- COPING RUN -->
+    <section id="screen-coping-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">Оказавшись в трудной ситуации, я…</h1>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Для каждого утверждения выберите один вариант ответа от 0 до 3.
+      </p>
+
+      <div id="copingTasks" class="subtest-grid"></div>
+
+      <div class="actions">
+        <button id="copingFinish" class="btn btn-primary" type="button">Завершить методику</button>
+      </div>
+    </section>
+
+
+
+    <!-- EMIN INTRO -->
+    <section id="screen-emin-intro" class="panel screen">
+      <h1 class="title">Инструкция</h1>
+      <p class="text">Вам предлагается заполнить опросник, состоящий из 46 утверждений.</p>
+      <p class="text">Читайте внимательно каждое утверждение и ставьте крестик (или галочку) в той графе, которая лучше всего отражает Ваше мнение.</p>
+      <div class="actions">
+        <button id="eminStart" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </section>
+
+    <!-- EMIN RUN -->
+    <section id="screen-emin-run" class="panel screen">
+      <div class="toolbar">
+        <h1 class="title" style="margin:0;">Опросник</h1>
+      </div>
+
+      <p class="muted" style="margin-bottom:var(--space-4);">
+        Выберите один вариант ответа для каждого утверждения.
+      </p>
+
+      <div id="eminTasks" class="subtest-grid"></div>
+
+      <div class="actions">
+        <button id="eminFinish" class="btn btn-primary" type="button" onclick="window.finishEmin && window.finishEmin()">Завершить методику</button>
+      </div>
+    </section>
+
+    <!-- FINISH -->
+    <section id="screen-finish" class="panel screen">
+      <h1 class="title">Спасибо за участие!</h1>
+      <div class="final-block">
+         <p class="text">Поздравляем! Сегодня Вы внесли вклад в науку!</p>
+         <p class="text">Благодарим Вас за участие в исследовании.</p>
+         <p class="text">Пожалуйста, скачайте excel-файл с результатами и отправьте его исследователю: Банщиков Александр Витальевич, e-mail: <a href="mailto:a.banshchikov@spbu.ru">a.banshchikov@spbu.ru</a> либо тому, кто Вам передал ссылку на исследование.</p>
+         <p class="text">Также Вы можете запросить обратную связь с индивидуальной интерпретацией результатов.</p>
+        <button id="downloadXlsx" class="btn btn-primary big-download" type="button">Скачать результаты в Excel</button>
+        <div id="resultsSummaryText" class="text"></div>
+        <div id="interpretationGrid" class="results-grid"></div>
+        <pre id="resultsPreview" style="display:none;"></pre>
+      </div>
+    </section>
+
+    <dialog id="scaleDialog" class="scale-dialog">
+      <div class="dialog-body">
+        <button id="scaleDialogClose" class="dialog-close" type="button">Закрыть</button>
+        <h2 id="scaleDialogTitle" class="title" style="margin:0;"></h2>
+        <p id="scaleDialogValue" class="text"></p>
+        <p id="scaleDialogMeaning" class="text"></p>
+        <p id="scaleDialogLevels" class="muted"></p>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    function showScreen(id){
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if(el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function shuffle(array){
+      const copy = [...array];
+      for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatClock(totalSec){
+      const min = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const sec = String(totalSec % 60).padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    function sanitizeSheetName(name){
+      return name.replace(/[\\/?*\[\]:]/g, '_').slice(0, 31) || 'Sheet';
+    }
+
+    function buildWorkbookRows(items){
+      return Array.isArray(items) && items.length ? items : [{ note: 'Нет данных' }];
+    }
+
+    function erf(x){
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const t = 1 / (1 + p * x);
+      const y = 1 - (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * Math.exp(-x * x));
+      return sign * y;
+    }
+
+    function normalCdf(x){
+      return 0.5 * (1 + erf(x / Math.SQRT2));
+    }
+
+    function rankAverage(arr){
+      const sorted = arr.map((v, i) => ({v, i})).sort((a,b) => a.v - b.v);
+      const ranks = new Array(arr.length);
+      let pos = 0;
+      while(pos < sorted.length){
+        let end = pos;
+        while(end + 1 < sorted.length && sorted[end + 1].v === sorted[pos].v) end++;
+        const avgRank = (pos + end + 2) / 2;
+        for(let k = pos; k <= end; k++) ranks[sorted[k].i] = avgRank;
+        pos = end + 1;
+      }
+      return ranks;
+    }
+
+    function pearsonCorrelation(x, y){
+      const n = Math.min(x.length, y.length);
+      if(n < 3) return { r: null, p: null };
+      const mx = x.reduce((a,b) => a + b, 0) / n;
+      const my = y.reduce((a,b) => a + b, 0) / n;
+      let num = 0, dx = 0, dy = 0;
+      for(let i = 0; i < n; i++){
+        const a = x[i] - mx;
+        const b = y[i] - my;
+        num += a * b;
+        dx += a * a;
+        dy += b * b;
+      }
+      if(dx === 0 || dy === 0) return { r: null, p: null };
+      const r = num / Math.sqrt(dx * dy);
+      if(!Number.isFinite(r)) return { r: null, p: null };
+      if(Math.abs(r) >= 1) return { r: Number(r.toFixed(6)), p: 0 };
+      const z = 0.5 * Math.log((1 + r) / (1 - r)) * Math.sqrt(Math.max(1, n - 3));
+      const p = 2 * (1 - normalCdf(Math.abs(z)));
+      return { r: Number(r.toFixed(6)), p: Number(p.toFixed(6)) };
+    }
+
+    function spearmanCorrelation(x, y){
+      if(x.length < 3 || y.length < 3) return { rho: null, p: null };
+      const rx = rankAverage(x);
+      const ry = rankAverage(y);
+      const out = pearsonCorrelation(rx, ry);
+      return { rho: out.r, p: out.p };
+    }
+
+    function buildSummaryRow(){
+      const affect = (resultsStore.affect_trials || []).filter(r => Number.isFinite(Number(r.benefit)) && Number.isFinite(Number(r.risk)));
+      const benefit = affect.map(r => Number(r.benefit));
+      const risk = affect.map(r => Number(r.risk));
+      const pearson = pearsonCorrelation(benefit, risk);
+      const spearman = spearmanCorrelation(benefit, risk);
+
+      const summary = {
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        exported_at_utc: new Date().toISOString(),
+        affect_pearson_r: pearson.r,
+        affect_pearson_p: pearson.p,
+        affect_spearman_rho: spearman.rho,
+        affect_spearman_p: spearman.p,
+        subtest6_correct_count: resultsStore.subtest6_items.filter(x => String(x.response || '').trim() === String(x.correct_answer || '').trim()).length,
+        subtest2_correct_count: resultsStore.subtest2_items ? resultsStore.subtest2_items.filter(x => String(x.response || '').trim() === String(x.correct_answer || '').trim()).length : null,
+        subtest3_correct_count: resultsStore.subtest3_items.filter(x => String(x.response || '').trim() === String(x.correct_answer || '').trim()).length,
+        subtest4_correct_count: resultsStore.subtest4_items.filter(x => String(x.response || '').trim() === String(x.correct_answer || '').trim()).length
+      };
+
+      (resultsStore.samoal_subscales || []).forEach(row => {
+        const safe = String(row.subscale || '').toLowerCase().replace(/[^a-zA-Zа-яА-Я0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        summary[`samoal_${safe}`] = row.adjusted_score;
+      });
+
+      (resultsStore.coping_scales || []).forEach(row => {
+        const safe = String(row.scale || '').toLowerCase().replace(/[^a-zA-Zа-яА-Я0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        summary[`coping_${safe}`] = row.t_score;
+      });
+
+      (resultsStore.emin_scales || []).forEach(row => {
+        const safe = String(row.scale || '').toLowerCase().replace(/[^a-zA-Zа-яА-Я0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        summary[`emin_${safe}`] = row.score;
+      });
+
+      return summary;
+    }
+
+    function correlationDirection(v){
+      if(v == null) return 'не удалось оценить';
+      const abs = Math.abs(v);
+      const strength = abs < 0.2 ? 'очень слабая' : abs < 0.4 ? 'слабая' : abs < 0.6 ? 'умеренная' : abs < 0.8 ? 'заметная' : 'сильная';
+      const direction = v > 0 ? 'положительная' : v < 0 ? 'отрицательная' : 'нулевая';
+      return `${strength} ${direction}`;
+    }
+
+    function renderResultsPreview(){
+      const pre = document.getElementById('resultsPreview');
+      if(pre) pre.style.display = 'none';
+      const box = document.getElementById('resultsSummaryText');
+      if(!box) return;
+      const summary = buildSummaryRow();
+      const parts = [];
+      if(summary.affect_pearson_r != null){
+        parts.push(`По аффективной оценке связь между воспринимаемой пользой и риском: ${correlationDirection(summary.affect_pearson_r)} (Пирсон r = ${summary.affect_pearson_r.toFixed(2)}, p = ${summary.affect_pearson_p != null ? summary.affect_pearson_p.toFixed(3) : '—'}).`);
+      }
+      if(summary.affect_spearman_rho != null){
+        parts.push(`Ранговая оценка связи даёт сходный результат: Спирмен ρ = ${summary.affect_spearman_rho.toFixed(2)}, p = ${summary.affect_spearman_p != null ? summary.affect_spearman_p.toFixed(3) : '—'}.`);
+      }
+      parts.push('Ниже представлены результаты по методикам САМОАЛ, копинг-стратегиям и эмоциональному интеллекту. Нажмите на нужную шкалу, чтобы посмотреть её смысл и краткую интерпретацию.');
+      box.textContent = parts.join(' ');
+    }
+
+    function downloadResultsXlsx(){
+      if(typeof XLSX === 'undefined'){
+        alert('Библиотека для экспорта Excel не загрузилась. Проверьте подключение к интернету и попробуйте снова.');
+        return;
+      }
+
+      const workbook = XLSX.utils.book_new();
+      const metaRows = [{
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        exported_at_utc: new Date().toISOString(),
+      }];
+
+      XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet([buildSummaryRow()]), 'summary');
+      XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(metaRows), 'meta');
+
+      const sheets = [
+        ['affect_trials', buildWorkbookRows(resultsStore.affect_trials)],
+        ['subtest6_items', buildWorkbookRows(resultsStore.subtest6_items)],
+        ['subtest2_items', buildWorkbookRows(resultsStore.subtest2_items)],
+        ['subtest3_items', buildWorkbookRows(resultsStore.subtest3_items)],
+        ['subtest4_items', buildWorkbookRows(resultsStore.subtest4_items)],
+        ['samoal_items', buildWorkbookRows(resultsStore.samoal_items)],
+        ['samoal_subscales', buildWorkbookRows(resultsStore.samoal_subscales)],
+        ['coping_items', buildWorkbookRows(resultsStore.coping_items)],
+        ['coping_scales', buildWorkbookRows(resultsStore.coping_scales)],
+        ['emin_items', buildWorkbookRows(resultsStore.emin_items)],
+        ['emin_scales', buildWorkbookRows(resultsStore.emin_scales)]
+      ];
+
+      sheets.forEach(([name, rows]) => {
+        const worksheet = XLSX.utils.json_to_sheet(rows);
+        XLSX.utils.book_append_sheet(workbook, worksheet, sanitizeSheetName(name));
+      });
+
+      const safeId = (pidInput.value.trim() || 'participant').replace(/[^a-zA-Zа-яА-Я0-9_-]+/g, '_').slice(0, 40);
+      XLSX.writeFile(workbook, `${safeId}_psychodiagnostic_results.xlsx`);
+    }
+
+    function renderResultsPreview(){
+      const preview = {
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value
+      };
+      document.getElementById('resultsPreview').textContent = JSON.stringify(preview, null, 2);
+    }
+
+    const resultsStore = {
+      affect_trials: [],
+      subtest6_items: [],
+      subtest2_items: [],
+      subtest3_items: [],
+      subtest4_items: [],
+      samoal_items: [],
+      samoal_subscales: [],
+      coping_items: [],
+      coping_scales: [],
+      emin_items: [],
+      emin_scales: []
+    };
+
+    // Consent
+    const consentCheck = document.getElementById('consentCheck');
+    const consentNext = document.getElementById('consentNext');
+    const consentError = document.getElementById('consentError');
+
+    consentCheck.addEventListener('change', () => {
+      const ok = consentCheck.checked;
+      consentNext.disabled = !ok;
+      consentError.style.display = ok ? 'none' : 'block';
+    });
+
+    consentNext.addEventListener('click', () => {
+      if(!consentCheck.checked){
+        consentError.style.display = 'block';
+        return;
+      }
+      showScreen('screen-demographics');
+    });
+
+    // Demographics
+    const pidInput = document.getElementById('participantId');
+    const genderSelect = document.getElementById('gender');
+    const ageInput = document.getElementById('age');
+    const demoNext = document.getElementById('demoNext');
+    const demoError = document.getElementById('demoError');
+
+    function validateDemo(){
+      const idOk = pidInput.value.trim().length > 0;
+      const genderOk = !!genderSelect.value;
+      const ageVal = Number(ageInput.value);
+      const ageOk = !Number.isNaN(ageVal) && ageVal >= 14 && ageVal <= 90;
+      const ok = idOk && genderOk && ageOk;
+      demoNext.disabled = !ok;
+      demoError.style.display = ok ? 'none' : 'block';
+    }
+
+    pidInput.addEventListener('input', validateDemo);
+    genderSelect.addEventListener('change', validateDemo);
+    ageInput.addEventListener('input', validateDemo);
+
+    demoNext.addEventListener('click', () => {
+      validateDemo();
+      if(demoNext.disabled) return;
+      showScreen('screen-affect-intro');
+    });
+
+    // Affect
+    const affectItems = [
+      { phenomenon: 'принимать экстази', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'принимать кокаин', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'курить', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'кража из магазина', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'измена партнёру', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'обращаться с оружием', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'заниматься альпинизмом', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'превышать скорость на машине', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'прыгать с парашютом', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'сплавляться по бурной реке', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'прыгать с тарзанки', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'незащищённый секс', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'пить крепкий алкоголь', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'пить алкоголь', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'играть в казино', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'нюхать табак', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'играть в онлайн‑казино', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'загар в солярии', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'покупать акции', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'кататься на сёрфе', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'кататься на лыжах в Альпах', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'брать банковский кредит', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'кататься на коньках по озеру', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'кататься на сноуборде', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'заводить детей', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'разводиться', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'кататься на лыжах', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'водить машину', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'есть сахар', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'верховая езда', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'есть красное мясо', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'менять карьеру', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'принимать обезболивающие', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'кататься на американских горках', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'ездить на велосипеде', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'летать на коммерческом рейсе', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'плавать', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'делать рентген', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'покупать лотерейные билеты', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'делать вакцинацию', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'выступать с речью', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'ездить на пароме', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'ездить на поезде', domain: 'Социальный / экономический / жизненные решения' },
+      { phenomenon: 'бегать трусцой', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'ходить по магазинам', domain: 'Рекреация / досуг' },
+      { phenomenon: 'сдавать кровь', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'играть в боулинг', domain: 'Рекреация / досуг' },
+      { phenomenon: 'играть в гольф', domain: 'Рекреация / досуг' },
+      { phenomenon: 'пить кофе', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'есть шоколад', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'играть в видеоигры', domain: 'Рекреация / досуг' },
+      { phenomenon: 'смотреть телевизор', domain: 'Рекреация / досуг' },
+      { phenomenon: 'гулять', domain: 'Рекреация / досуг' },
+      { phenomenon: 'пить сок', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'играть в шахматы', domain: 'Рекреация / досуг' },
+      { phenomenon: 'ужинать', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'есть яблоко', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'заниматься йогой', domain: 'Сенсации / рискованные развлечения' },
+      { phenomenon: 'играть в настольные игры', domain: 'Рекреация / досуг' },
+      { phenomenon: 'пить чай', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'есть салат', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'пить воду', domain: 'Здоровье / тело / вещества' },
+      { phenomenon: 'отдыхать', domain: 'Рекреация / досуг' },
+      { phenomenon: 'читать', domain: 'Рекреация / досуг' }
+    ];
+
+    const affectState = {
+      order: [],
+      index: 0,
+      currentStartedAt: 0,
+      benefit: null,
+      risk: null
+    };
+
+    function buildScale(containerId, groupName){
+      const container = document.getElementById(containerId);
+      container.innerHTML = Array.from({ length: 7 }, (_, idx) => {
+        const value = idx + 1;
+        return `
+          <div class="likert-option">
+            <input type="radio" id="${groupName}_${value}" name="${groupName}" value="${value}">
+            <label for="${groupName}_${value}">${value}</label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateTrialButton(){
+      document.getElementById('trialNext').disabled = !(affectState.benefit !== null && affectState.risk !== null);
+    }
+
+    function resetTrialSelections(){
+      affectState.benefit = null;
+      affectState.risk = null;
+      document.querySelectorAll('input[name="benefit"], input[name="risk"]').forEach(el => el.checked = false);
+      updateTrialButton();
+    }
+
+    function renderTrial(){
+      const item = affectState.order[affectState.index];
+      document.getElementById('trialCounter').textContent = `Проба ${affectState.index + 1} из ${affectState.order.length}`;
+      document.getElementById('phenomenonTitle').textContent = item.phenomenon;
+      resetTrialSelections();
+      affectState.currentStartedAt = performance.now();
+      showScreen('screen-affect-trial');
+    }
+
+    function finishAffectBlock(){
+      showScreen('screen-intellect-intro');
+    }
+
+    buildScale('benefitScale', 'benefit');
+    buildScale('riskScale', 'risk');
+
+    document.getElementById('benefitScale').addEventListener('change', (event) => {
+      if(event.target.name === 'benefit'){
+        affectState.benefit = Number(event.target.value);
+        updateTrialButton();
+      }
+    });
+
+    document.getElementById('riskScale').addEventListener('change', (event) => {
+      if(event.target.name === 'risk'){
+        affectState.risk = Number(event.target.value);
+        updateTrialButton();
+      }
+    });
+
+    document.getElementById('startAffect').addEventListener('click', () => {
+      affectState.order = shuffle(affectItems);
+      affectState.index = 0;
+      renderTrial();
+    });
+
+    document.getElementById('trialNext').addEventListener('click', () => {
+      if(affectState.benefit === null || affectState.risk === null) return;
+      const item = affectState.order[affectState.index];
+      resultsStore.affect_trials.push({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        trial: affectState.index + 1,
+        phenomenon: item.phenomenon,
+        domain: item.domain,
+        benefit: affectState.benefit,
+        risk: affectState.risk,
+        latency_ms: Math.round(performance.now() - affectState.currentStartedAt),
+        timestamp_utc: new Date().toISOString()
+      });
+
+      affectState.index += 1;
+      if(affectState.index >= affectState.order.length){
+        finishAffectBlock();
+        return;
+      }
+      renderTrial();
+    });
+
+    // Intro -> subtest 6
+    document.getElementById('intellectIntroNext').addEventListener('click', () => {
+      showScreen('screen-subtest6-intro');
+    });
+
+    // Subtest 6
+    const subtest6Items = [
+      { item: 1, sequence: '15, 18, 21, 24, 27, 30, 33, ?', correct_answer: '36' },
+      { item: 2, sequence: '17, 16, 19, 18, 22, 21, 26, ?', correct_answer: '19' },
+      { item: 3, sequence: '11, 14, 15, 14, 17, 18, 17, ?', correct_answer: '25' },
+      { item: 4, sequence: '5, 8, 11, 15, 19, 24, 29, ?', correct_answer: '20' },
+      { item: 5, sequence: '8, 7, 10, 11, 10, 13, 14, ?', correct_answer: '35' },
+      { item: 6, sequence: '7, 8, 6, 8, 9, 7, 9, ?', correct_answer: '13' },
+      { item: 7, sequence: '34, 35, 33, 36, 32, 37, 31, ?', correct_answer: '10' },
+      { item: 8, sequence: '41, 44, 22, 26, 13, 18, 9, ?', correct_answer: '38' },
+      { item: 9, sequence: '6, 4, 8, 5, 15, 11, 44, ?', correct_answer: '15' },
+      { item: 10, sequence: '12, 15, 19, 23, 28, 33, 39, ?', correct_answer: '39' },
+      { item: 11, sequence: '5, 8, 13, 20, 29, 40, 53, ?', correct_answer: '45' },
+      { item: 12, sequence: '7, 5, 10, 7, 21, 17, 68, ?', correct_answer: '68' },
+      { item: 13, sequence: '11, 15, 18, 9, 13, 16, 8, ?', correct_answer: '63' },
+      { item: 14, sequence: '8, 5, 15, 18, 6, 3, 9, ?', correct_answer: '12' },
+      { item: 15, sequence: '5, 3, 6, 3, 9, 5, 20, ?', correct_answer: '12' },
+      { item: 16, sequence: '11, 9, 12, 16, 11, 17, 24, ?', correct_answer: '15' },
+      { item: 17, sequence: '16, 7, 21, 13, 39, 32, 96, ?', correct_answer: '16' },
+      { item: 18, sequence: '3, 8, 15, 24, 35, 48, 63, ?', correct_answer: '90' },
+      { item: 19, sequence: '4, 5, 7, 4, 8, 13, 7, ?', correct_answer: '80' },
+      { item: 20, sequence: '4, 10, 7, 13, 10, 16, 13, ?', correct_answer: '14' }
+    ];
+
+    const subtest6State = {
+      durationSec: 10 * 60,
+      remainingSec: 10 * 60,
+      timerId: null,
+      expired: false,
+      startedAtUtc: null,
+      finishedAtUtc: null,
+      collected: false
+    };
+
+    function renderSubtest6Timer(){
+      document.getElementById('subtest6Timer').textContent = formatClock(Math.max(0, subtest6State.remainingSec));
+    }
+
+    function stopSubtest6Timer(){
+      if(subtest6State.timerId){
+        clearInterval(subtest6State.timerId);
+        subtest6State.timerId = null;
+      }
+    }
+
+    function renderSubtest6Tasks(){
+      const container = document.getElementById('subtest6Tasks');
+      container.innerHTML = subtest6Items.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Задание ${item.item}</div>
+          <div class="subtest-row">
+            <div class="subtest-seq">${item.sequence}</div>
+            <input class="subtest-answer" id="subtest6_answer_${item.item}" type="text" inputmode="numeric" autocomplete="off" placeholder="Ответ">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function collectSubtest6Answers(reason){
+      if(subtest6State.collected) return;
+      subtest6State.collected = true;
+      subtest6State.finishedAtUtc = new Date().toISOString();
+      resultsStore.subtest6_items = subtest6Items.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        subtest_code: 'subtest_6',
+        item: item.item,
+        sequence: item.sequence,
+        response: document.getElementById(`subtest6_answer_${item.item}`)?.value?.trim() || '',
+        response_type: 'text_numeric',
+        correct_answer: item.correct_answer,
+        time_limit_sec: subtest6State.durationSec,
+        time_remaining_sec: subtest6State.remainingSec,
+        started_at_utc: subtest6State.startedAtUtc,
+        finished_at_utc: subtest6State.finishedAtUtc,
+        completion_reason: reason
+      }));
+    }
+
+    function completeSubtest6(reason){
+      stopSubtest6Timer();
+      collectSubtest6Answers(reason);
+      document.getElementById('subtest6TaskPlaceholder').style.display = 'none';
+      document.getElementById('subtest6TimeoutMessage').style.display = 'block';
+      document.getElementById('subtest6StatusText').textContent =
+        reason === 'timeout'
+          ? 'Время вышло. Ответы автоматически сохранены.'
+          : 'Этап завершён. Ответы сохранены.';
+    }
+
+    function expireSubtest6(){
+      subtest6State.expired = true;
+      subtest6State.remainingSec = 0;
+      renderSubtest6Timer();
+      completeSubtest6('timeout');
+    }
+
+    function startSubtest6(){
+      subtest6State.remainingSec = subtest6State.durationSec;
+      subtest6State.expired = false;
+      subtest6State.startedAtUtc = new Date().toISOString();
+      subtest6State.finishedAtUtc = null;
+      subtest6State.collected = false;
+      resultsStore.subtest6_items = [];
+
+      renderSubtest6Tasks();
+      document.getElementById('subtest6TaskPlaceholder').style.display = 'block';
+      document.getElementById('subtest6TimeoutMessage').style.display = 'none';
+
+      renderSubtest6Timer();
+      showScreen('screen-subtest6-run');
+
+      stopSubtest6Timer();
+      subtest6State.timerId = setInterval(() => {
+        subtest6State.remainingSec -= 1;
+        renderSubtest6Timer();
+        if(subtest6State.remainingSec <= 0) expireSubtest6();
+      }, 1000);
+    }
+
+    document.getElementById('subtest6Start').addEventListener('click', startSubtest6);
+    document.getElementById('subtest6FinishActive').addEventListener('click', () => completeSubtest6('manual_finish'));
+    document.getElementById('subtest6Finish').addEventListener('click', () => showScreen('screen-subtest2-intro'));
+
+    // IST2
+    const subtest2Items = [
+      { item: 1, words: ['писать','рубить','ковать','шить','читать'], correct_answer: '5' },
+      { item: 2, words: ['скоро','вскоре','в скором времени','завтра','сейчас'], correct_answer: '5' },
+      { item: 3, words: ['клиент','компаньон','подзащитный','покупатель','пациент'], correct_answer: '2' },
+      { item: 4, words: ['существенный','примечательный','важный','характерный','типичный'], correct_answer: '3' },
+      { item: 5, words: ['различный','отличающийся','иной','неодинаковый','измененный'], correct_answer: '5' },
+      { item: 6, words: ['туманный','морозный','ветренный','хмурый','дождливый'], correct_answer: '4' },
+      { item: 7, words: ['разговор','доклад','дискуссия','конференция','совещание'], correct_answer: '2' },
+      { item: 8, words: ['перелистывать','повернуть','перевернуть','переворачивать','обходить'], correct_answer: '5' },
+      { item: 9, words: ['нервный','трепещущий','беспокойный','неуверенный','возбужденный'], correct_answer: '4' },
+      { item: 10, words: ['лепить','ломать','гнуть','тянуть','растягивать'], correct_answer: '2' },
+      { item: 11, words: ['пересматривать','выглядеть','предусмотреть','обозревать','посмотреть'], correct_answer: '2' },
+      { item: 12, words: ['большой','массивный','толстый','дородный','полный'], correct_answer: '1' },
+      { item: 13, words: ['близкий','одинаковый','идентичный','похожий','совпадающий'], correct_answer: '1' },
+      { item: 14, words: ['стабильный','постоянный','непрерывный','устойчивый','константный'], correct_answer: '3' },
+      { item: 15, words: ['подать','присвоить','давать','преподносить','вручать'], correct_answer: '2' },
+      { item: 16, words: ['лифт','лестница','парашют','стремянка','вертолет'], correct_answer: '3' },
+      { item: 17, words: ['общительный','дипломатичный','доброжелательный','разговорчивый','вежливый'], correct_answer: '3' },
+      { item: 18, words: ['миграция','движение','развитие','переселение','изменение'], correct_answer: '3' },
+      { item: 19, words: ['новатор','изобретатель','передовик','первопроходец','рационализатор'], correct_answer: '3' },
+      { item: 20, words: ['распространенный','типичный','простой','привычный','обыденный'], correct_answer: '3' }
+    ];
+
+    const subtest2State = {
+      durationSec: 6 * 60,
+      remainingSec: 6 * 60,
+      timerId: null,
+      expired: false,
+      startedAtUtc: null,
+      finishedAtUtc: null,
+      collected: false
+    };
+
+    function renderSubtest2Timer(){
+      document.getElementById('subtest2Timer').textContent = formatClock(Math.max(0, subtest2State.remainingSec));
+    }
+
+    function stopSubtest2Timer(){
+      if(subtest2State.timerId){
+        clearInterval(subtest2State.timerId);
+        subtest2State.timerId = null;
+      }
+    }
+
+    function renderSubtest2Tasks(){
+      const container = document.getElementById('subtest2Tasks');
+      container.innerHTML = subtest2Items.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Задание ${item.item}</div>
+          <div class="choice-grid">
+            ${item.words.map((word, idx) => `
+              <button type="button" class="choice-btn" data-subtest="2" data-item="${item.item}" data-value="${idx + 1}">
+                ${idx + 1}. ${word}
+              </button>
+            `).join('')}
+          </div>
+          <input id="subtest2_answer_${item.item}" type="hidden" value="">
+        </div>
+      `).join('');
+    }
+
+    function collectSubtest2Answers(reason){
+      if(subtest2State.collected) return;
+      subtest2State.collected = true;
+      subtest2State.finishedAtUtc = new Date().toISOString();
+      resultsStore.subtest2_items = subtest2Items.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        subtest_code: 'subtest_2',
+        item: item.item,
+        words: item.words.join(' | '),
+        response: (document.getElementById(`subtest2_answer_${item.item}`)?.value || '').trim(),
+        response_type: 'single_choice_1_5',
+        correct_answer: item.correct_answer,
+        time_limit_sec: subtest2State.durationSec,
+        time_remaining_sec: subtest2State.remainingSec,
+        started_at_utc: subtest2State.startedAtUtc,
+        finished_at_utc: subtest2State.finishedAtUtc,
+        completion_reason: reason
+      }));
+    }
+
+    function completeSubtest2(reason){
+      stopSubtest2Timer();
+      collectSubtest2Answers(reason);
+      document.getElementById('subtest2TaskPlaceholder').style.display = 'none';
+      document.getElementById('subtest2TimeoutMessage').style.display = 'block';
+      document.getElementById('subtest2StatusText').textContent =
+        reason === 'timeout'
+          ? 'Время вышло. Ответы автоматически сохранены.'
+          : 'Этап завершён. Ответы сохранены.';
+    }
+
+    function expireSubtest2(){
+      subtest2State.expired = true;
+      subtest2State.remainingSec = 0;
+      renderSubtest2Timer();
+      completeSubtest2('timeout');
+    }
+
+    function startSubtest2(){
+      subtest2State.remainingSec = subtest2State.durationSec;
+      subtest2State.expired = false;
+      subtest2State.startedAtUtc = new Date().toISOString();
+      subtest2State.finishedAtUtc = null;
+      subtest2State.collected = false;
+      resultsStore.subtest2_items = [];
+
+      renderSubtest2Tasks();
+      document.getElementById('subtest2TaskPlaceholder').style.display = 'block';
+      document.getElementById('subtest2TimeoutMessage').style.display = 'none';
+
+      renderSubtest2Timer();
+      showScreen('screen-subtest2-run');
+
+      stopSubtest2Timer();
+      subtest2State.timerId = setInterval(() => {
+        subtest2State.remainingSec -= 1;
+        renderSubtest2Timer();
+        if(subtest2State.remainingSec <= 0) expireSubtest2();
+      }, 1000);
+    }
+
+    document.getElementById('subtest2Start').addEventListener('click', startSubtest2);
+    document.getElementById('subtest2FinishActive').addEventListener('click', () => completeSubtest2('manual_finish'));
+    document.getElementById('subtest2Finish').addEventListener('click', () => showScreen('screen-subtest3-intro'));
+
+    // IST3
+    const subtest3Items = [
+      { item: 1, stem: 'Дорого - редко = дешево - ?', options: ['недорого','прочно','доступно','обычно','часто'], correct_answer: '5' },
+      { item: 2, stem: 'Прямоугольник - эллипс = квадрат - ?', options: ['треугольник','круг','шестиугольник','угол','конус'], correct_answer: '2' },
+      { item: 3, stem: 'Молекула - атом = фунт - ?', options: ['вес','центнер','грамм','груз','зонтик'], correct_answer: '3' },
+      { item: 4, stem: 'Наводнение - плотина = дождь - ?', options: ['мокро','вода','водосток','капля','зонтик'], correct_answer: '5' },
+      { item: 5, stem: 'Пилить - клеить = просеивать - ?', options: ['смешать','паять','лить','сыпать','фильтровать'], correct_answer: '4' },
+      { item: 6, stem: 'Хлеб - тесто = кокс - ?', options: ['отопление','выплавка стали','уголь','коксование','подвал'], correct_answer: '2' },
+      { item: 7, stem: 'Принять во внимание - выпустить из вида = узнать - ?', options: ['заметить','игнорировать','наблюдать','недооценивать','презирать'], correct_answer: '2' },
+      { item: 8, stem: 'Спортсмен - успех = предприниматель - ?', options: ['роскошь','деньги','прибыль','оборот','движение'], correct_answer: '3' },
+      { item: 9, stem: 'Либеральный - радикальный = умеренный - ?', options: ['терпимый','ангажированный','крайний','благосклонный','примирительный'], correct_answer: '3' },
+      { item: 10, stem: 'Число - дробь = постройка - ?', options: ['комната','подвал','окно','сарай','этаж'], correct_answer: '5' },
+      { item: 11, stem: 'Платина - алюминий = алмаз - ?', options: ['драгоценный камень','украшение','стекло','твердосплав','шлифовка'], correct_answer: '3' },
+      { item: 12, stem: 'Страница - книга = предложение - ?', options: ['буква','слово','содержание','глава','название'], correct_answer: '2' },
+      { item: 13, stem: 'Размер - длина = нечестный - ?', options: ['тюрьма','грешный','укравший','несчастный','ошибка'], correct_answer: '3' },
+      { item: 14, stem: 'Открытие - любопытство = действие - ?', options: ['надежда','процесс','опыт','намерение','результат'], correct_answer: '5' },
+      { item: 15, stem: 'Пища - пряности = доклад - ?', options: ['оскорбление','речь','юмор','обращение','расчленение'], correct_answer: '3' },
+      { item: 16, stem: 'Язык - горечь = глаз - ?', options: ['зрение','свет','яркость','красный','зоркий'], correct_answer: '1' },
+      { item: 17, stem: 'Гнев - аффект = печаль - ?', options: ['радость','раздражение','настроение','ярость','потеря'], correct_answer: '3' },
+      { item: 18, stem: 'Пальто - пиджак = шерсть - ?', options: ['материал','овца','шелк','джемпер','текстильные изделия'], correct_answer: '4' },
+      { item: 19, stem: 'Наука - математика = издание - ?', options: ['типография','рассказ','журнал','газета "Известия"','редакция'], correct_answer: '3' },
+      { item: 20, stem: 'Река - дельта = дерево - ?', options: ['влага','ветви','корни','крона','ростки'], correct_answer: '4' }
+    ];
+
+    const subtest3State = {
+      durationSec: 7 * 60,
+      remainingSec: 7 * 60,
+      timerId: null,
+      expired: false,
+      startedAtUtc: null,
+      finishedAtUtc: null,
+      collected: false
+    };
+
+    function renderSubtest3Timer(){
+      document.getElementById('subtest3Timer').textContent = formatClock(Math.max(0, subtest3State.remainingSec));
+    }
+
+    function stopSubtest3Timer(){
+      if(subtest3State.timerId){
+        clearInterval(subtest3State.timerId);
+        subtest3State.timerId = null;
+      }
+    }
+
+    function renderSubtest3Tasks(){
+      const container = document.getElementById('subtest3Tasks');
+      container.innerHTML = subtest3Items.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Задание ${item.item}</div>
+          <div class="subtest-seq" style="margin-bottom:var(--space-3);">${item.stem}</div>
+          <div class="choice-grid">
+            ${item.options.map((word, idx) => `
+              <button type="button" class="choice-btn" data-subtest="3" data-item="${item.item}" data-value="${idx + 1}">
+                ${idx + 1}. ${word}
+              </button>
+            `).join('')}
+          </div>
+          <input id="subtest3_answer_${item.item}" type="hidden" value="">
+        </div>
+      `).join('');
+    }
+
+    function collectSubtest3Answers(reason){
+      if(subtest3State.collected) return;
+      subtest3State.collected = true;
+      subtest3State.finishedAtUtc = new Date().toISOString();
+      resultsStore.subtest3_items = subtest3Items.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        subtest_code: 'subtest_3',
+        item: item.item,
+        stem: item.stem,
+        options: item.options.join(' | '),
+        response: (document.getElementById(`subtest3_answer_${item.item}`)?.value || '').trim(),
+        response_type: 'choice_1_5',
+        correct_answer: item.correct_answer,
+        time_limit_sec: subtest3State.durationSec,
+        time_remaining_sec: subtest3State.remainingSec,
+        started_at_utc: subtest3State.startedAtUtc,
+        finished_at_utc: subtest3State.finishedAtUtc,
+        completion_reason: reason
+      }));
+    }
+
+    function completeSubtest3(reason){
+      stopSubtest3Timer();
+      collectSubtest3Answers(reason);
+      document.getElementById('subtest3TaskPlaceholder').style.display = 'none';
+      document.getElementById('subtest3TimeoutMessage').style.display = 'block';
+      document.getElementById('subtest3StatusText').textContent =
+        reason === 'timeout'
+          ? 'Время вышло. Ответы автоматически сохранены.'
+          : 'Этап завершён. Ответы сохранены.';
+    }
+
+    function expireSubtest3(){
+      subtest3State.expired = true;
+      subtest3State.remainingSec = 0;
+      renderSubtest3Timer();
+      completeSubtest3('timeout');
+    }
+
+    function startSubtest3(){
+      subtest3State.remainingSec = subtest3State.durationSec;
+      subtest3State.expired = false;
+      subtest3State.startedAtUtc = new Date().toISOString();
+      subtest3State.finishedAtUtc = null;
+      subtest3State.collected = false;
+      resultsStore.subtest3_items = [];
+
+      renderSubtest3Tasks();
+      document.getElementById('subtest3TaskPlaceholder').style.display = 'block';
+      document.getElementById('subtest3TimeoutMessage').style.display = 'none';
+
+      renderSubtest3Timer();
+      showScreen('screen-subtest3-run');
+
+      stopSubtest3Timer();
+      subtest3State.timerId = setInterval(() => {
+        subtest3State.remainingSec -= 1;
+        renderSubtest3Timer();
+        if(subtest3State.remainingSec <= 0) expireSubtest3();
+      }, 1000);
+    }
+
+    document.getElementById('subtest3Start').addEventListener('click', startSubtest3);
+    document.getElementById('subtest3FinishActive').addEventListener('click', () => completeSubtest3('manual_finish'));
+    document.getElementById('subtest3Finish').addEventListener('click', () => showScreen('screen-subtest4-intro'));
+
+    // SAMOAL
+    const samoalItems = [
+      { item: 1, a: 'Придет время, когда я заживу по-настоящему, не так, как сейчас.', b: 'Я уверен, что живу по-настоящему уже сейчас.' },
+      { item: 2, a: 'Я очень увлечен своим хобби.', b: 'Не могу сказать, что мне нравится мое хобби и то, чем я занимаюсь.' },
+      { item: 3, a: 'Если незнакомый человек окажет мне услугу, я чувствую себя ему обязанным.', b: 'Принимая услугу незнакомого человека, я не чувствую себя обязанным ему.' },
+      { item: 4, a: 'Мне бывает трудно разобраться в своих чувствах.', b: 'Я всегда могу разобраться в собственных чувствах.' },
+      { item: 5, a: 'Я часто задумываюсь над тем, правильно ли я вел себя в той или иной ситуации.', b: 'Я редко задумываюсь над тем, насколько правильно мое поведение.' },
+      { item: 6, a: 'Я внутренне смущаюсь, когда мне говорят комплименты.', b: 'Я редко смущаюсь, когда мне говорят комплименты.' },
+      { item: 7, a: 'Способность к творчеству — природное свойство человека.', b: 'Далеко не все люди одарены способностью к творчеству.' },
+      { item: 8, a: 'У меня не всегда хватает времени на то, чтобы следить за новостями литературы и искусства.', b: 'Я прилагаю силы, стараясь следить за новостями литературы и искусства.' },
+      { item: 9, a: 'Я часто принимаю рискованные решения.', b: 'Мне трудно принимать рискованные решения.' },
+      { item: 10, a: 'Иногда я могу дать собеседнику понять, что он кажется мне глупым и неинтересным.', b: 'Я считаю недопустимым дать понять человеку, что он мне кажется глупым и неинтересным.' },
+      { item: 11, a: 'Я люблю оставлять приятное на потом.', b: 'Я не оставляю приятное на потом.' },
+      { item: 12, a: 'Я считаю невежливым прерывать разговор, если он интересен только моему собеседнику.', b: 'Я могу быстро и непринужденно прервать разговор, интересный только одной стороне.' },
+      { item: 13, a: 'Я стремлюсь к достижению внутреннего спокойствия.', b: 'Состояние внутреннего спокойствия, скорее всего, недостижимо.' },
+      { item: 14, a: 'Не могу сказать, что я себе нравлюсь.', b: 'Я себе нравлюсь.' },
+      { item: 15, a: 'Я думаю, что большинству людей можно доверять.', b: 'Думаю, что без крайней необходимости людям доверять не стоит.' },
+      { item: 16, a: 'Плохо оплачиваемая работа не может приносить удовлетворения.', b: 'Интересное, творческое дело, само по себе награда.' },
+      { item: 17, a: 'Довольно часто мне скучно.', b: 'Мне никогда не бывает скучно.' },
+      { item: 18, a: 'Я не стану отступать от своих принципов даже ради добрых дел.', b: 'Я бы предпочел отступить от своих принципов ради дел, за которые люди были бы мне благодарны.' },
+      { item: 19, a: 'Иногда мне трудно быть искренним.', b: 'Мне всегда удается быть искренним.' },
+      { item: 20, a: 'Когда я нравлюсь себе, мне кажется, что я нравлюсь и окружающим.', b: 'Даже когда я себе нравлюсь, я понимаю, что есть люди, которым я неприятен.' },
+      { item: 21, a: 'Я доверяю своим внезапно возникшим желаниям.', b: 'Свои внезапные желания я всегда стараюсь обдумать.' },
+      { item: 22, a: 'Я должен добиваться совершенства во всем, что я делаю.', b: 'Я не слишком расстраиваюсь, если мне этого не удается.' },
+      { item: 23, a: 'Эгоизм — естественное свойство любого человека.', b: 'Большинству людей эгоизм не свойственен.' },
+      { item: 24, a: 'Если я не сразу нахожу ответ на вопрос, то могу отложить его на неопределенное время.', b: 'Я буду искать ответ на интересующий меня вопрос, не считаясь со временем.' },
+      { item: 25, a: 'Я люблю перечитывать понравившиеся мне книги.', b: 'Лучше прочесть новую книгу, чем возвращаться к уже прочитанной.' },
+      { item: 26, a: 'Я стараюсь поступать так, как ожидают окружающие.', b: 'Я не склонен задумываться о том, чего ждут от меня окружающие.' },
+      { item: 27, a: 'Прошлое, настоящее и будущее представляются мне единым целым.', b: 'Думаю, мое настоящее не очень-то связано с прошлым или будущим.' },
+      { item: 28, a: 'Большая часть того, что я делаю, доставляет мне удовольствие.', b: 'Лишь немногие из моих занятий по-настоящему меня радуют.' },
+      { item: 29, a: 'Стремясь разобраться в характере и чувствах окружающих, люди часто бывают беспардонны.', b: 'Стремление разобраться в окружающих людях вполне естественно и оправдывает некоторую беспардонность.' },
+      { item: 30, a: 'Я хорошо знаю, какие чувства я способен испытывать, а какие нет.', b: 'Я еще не понял до конца, какие чувства я способен испытывать.' },
+      { item: 31, a: 'Я чувствую угрызения совести, если сержусь на тех, кого люблю.', b: 'Я не чувствую угрызений совести, когда сержусь на тех, кого люблю.' },
+      { item: 32, a: 'Человек должен спокойно относиться к тому, что он может услышать о себе от других.', b: 'Вполне естественно обидеться, услышав неприятное мнение о себе.' },
+      { item: 33, a: 'Усилия, затраченные на познание чего-то нового, стоят того, т.к. приносят пользу.', b: 'Усилия, затраченные на познание чего-то нового, стоят того, т.к. доставляют удовольствие.' },
+      { item: 34, a: 'В сложных ситуациях надо действовать испытанными способами — это гарантирует успех.', b: 'В сложных ситуациях надо находить принципиально новые решения.' },
+      { item: 35, a: 'Люди редко раздражают меня.', b: 'Люди часто меня раздражают.' },
+      { item: 36, a: 'Если бы была возможность вернуть прошлое, я бы там многое изменил.', b: 'Я доволен своим прошлым и не хочу в нем ничего менять.' },
+      { item: 37, a: 'Главное в жизни — приносить пользу и нравиться людям.', b: 'Главное в жизни — делать добро и служить правде.' },
+      { item: 38, a: 'Иногда я боюсь показаться слишком чувствительным.', b: 'Я никогда не боюсь показаться слишком чувствительным.' },
+      { item: 39, a: 'Я считаю, что выразить свои чувства обычно важнее, чем обдумывать ситуацию.', b: 'Не стоит необдуманно выражать свои чувства, не узнав ситуации.' },
+      { item: 40, a: 'Я верю в себя, когда чувствую, что способен справиться с задачами, стоящими передо мной.', b: 'Я верю в себя даже тогда, когда неспособен справиться со своими проблемами.' },
+      { item: 41, a: 'Совершая поступки, люди руководствуются взаимной выгодой.', b: 'По своей природе люди склонны заботиться лишь о собственной выгоде.' },
+      { item: 42, a: 'Меня интересуют все новинки в сфере моих интересов и увлечений.', b: 'Я скептически отношусь к большинству нововведений в своей области интересов и увлечений.' },
+      { item: 43, a: 'Я думаю, что творчество должно приносить пользу людям.', b: 'Я полагаю, что творчество должно приносить человеку удовольствие.' },
+      { item: 44, a: 'У меня всегда есть своя собственная точка зрения по важным вопросам.', b: 'Формируя свою точку зрения, я склонен прислушиваться к мнениям уважаемых и авторитетных людей.' },
+      { item: 45, a: 'Сексуальные отношения без любви не являются ценностью.', b: 'Даже без любви сексуальные отношения — очень значимая ценность.' },
+      { item: 46, a: 'Я чувствую себя ответственным за настроение собеседника.', b: 'Я не чувствую себя ответственным за это.' },
+      { item: 47, a: 'Я легко мирюсь со своими слабостями.', b: 'Смириться со своими слабостями мне нелегко.' },
+      { item: 48, a: 'Успех в общении зависит от того, насколько человек способен раскрыть себя другому.', b: 'Успех в общении зависит от умения подчеркнуть свои достоинства и скрыть недостатки.' },
+      { item: 49, a: 'Мое чувство самоуважения зависит от того, чего я достиг.', b: 'Мое самоуважение не зависит от моих достижений.' },
+      { item: 50, a: 'Большинство людей привыкли действовать по линии наименьшего сопротивления.', b: 'Думаю, что большинство людей к этому не склонны.' },
+      { item: 51, a: 'Узкая специализация необходима для настоящего ученого.', b: 'Углубление в узкую специализацию делает человека ограниченным в знаниях.' },
+      { item: 52, a: 'Очень важно, есть ли у человека в жизни радость познания и творчества.', b: 'В жизни очень важно приносить пользу людям.' },
+      { item: 53, a: 'Мне нравится участвовать в жарких спорах.', b: 'Я не люблю спорить.' },
+      { item: 54, a: 'Я интересуюсь предсказаниями, гороскопами, астрологическими прогнозами.', b: 'Подобные вещи меня не интересуют.' },
+      { item: 55, a: 'Человек должен трудиться ради удовлетворения своих потребностей и блага своей семьи.', b: 'Человек должен трудиться, чтобы реализовать свои способности и желания.' },
+      { item: 56, a: 'В решении личных проблем я руководствуюсь общепринятыми представлениями.', b: 'Свои проблемы я решаю так, как считаю нужным.' },
+      { item: 57, a: 'Воля нужна для того, чтобы сдерживать желания и контролировать чувства.', b: 'Главное назначение воли — подхлестывать усилия и увеличивать энергию человека.' },
+      { item: 58, a: 'Я не стесняюсь своих слабостей перед друзьями.', b: 'Мне нелегко обнаруживать свои слабости даже перед друзьями.' },
+      { item: 59, a: 'Человеку свойственно стремиться к новому.', b: 'Люди стремятся к новому лишь по необходимости.' },
+      { item: 60, a: 'Я думаю, что неверно выражение «век живи — век учись».', b: 'Выражение «век живи — век учись» я считаю правильным.' },
+      { item: 61, a: 'Я думаю, что смысл жизни заключается в творчестве.', b: 'Вряд ли в творчестве можно найти смысл жизни.' },
+      { item: 62, a: 'Мне бывает непросто познакомиться с человеком, который мне симпатичен.', b: 'Я не испытываю трудностей, знакомясь с людьми.' },
+      { item: 63, a: 'Меня огорчает, что значительная часть жизни проходит впустую.', b: 'Не могу сказать, что какая-то часть моей жизни проходит впустую.' },
+      { item: 64, a: 'Талантливому человеку непростительно пренебрегать своим долгом.', b: 'Талант и способности значат больше, чем долг.' },
+      { item: 65, a: 'Мне хорошо удается использовать людей в своих целях.', b: 'Я полагаю, что использовать людей неприлично.' },
+      { item: 66, a: 'Я стараюсь избегать неприятностей.', b: 'Я делаю то, что полагаю нужным, не считаясь с возможными неприятностями.' },
+      { item: 67, a: 'В большинстве ситуаций я не могу позволить себе дурачиться.', b: 'Существует множество ситуаций, где я могу позволить себе дурачиться.' },
+      { item: 68, a: 'Критика в мой адрес снижает мою самооценку.', b: 'Критика практически не влияет на мою самооценку.' },
+      { item: 69, a: 'Зависть свойственна только неудачникам, которые считают, что их обманули.', b: 'Большинство людей завистливы, хотя и пытаются это скрыть.' },
+      { item: 70, a: 'Выбирая для себя работу, человек должен учитывать ее общественную полезность.', b: 'Человек должен заниматься прежде всего тем, что ему интересно.' },
+      { item: 71, a: 'Я думаю, что для творчества необходимы знания в конкретной области.', b: 'Я думаю, что знания для этого совсем не обязательны.' },
+      { item: 72, a: 'Пожалуй, я могу сказать, что живу с ощущением счастья.', b: 'Я не могу сказать, что живу с ощущением счастья.' },
+      { item: 73, a: 'Я думаю, что люди должны анализировать себя и свою жизнь.', b: 'Я считаю, что самоанализ приносит больше вреда, чем пользы.' },
+      { item: 74, a: 'Я пытаюсь найти объяснение даже для тех своих поступков, которые совершаю просто потому, что мне этого хочется.', b: 'Я не ищу объяснений для своих действий и поступков.' },
+      { item: 75, a: 'Я уверен, что любой может прожить свою жизнь так, как ему хочется.', b: 'Я думаю, что у человека мало шансов прожить свою жизнь, как хотелось бы.' },
+      { item: 76, a: 'О человеке никогда нельзя сказать с уверенностью, добрый он или злой.', b: 'Обычно оценить человека очень легко.' },
+      { item: 77, a: 'Для творчества нужно очень много свободного времени.', b: 'Мне кажется, что в жизни всегда можно найти время для творчества.' },
+      { item: 78, a: 'Обычно мне легко убедить собеседника в своей правоте.', b: 'В споре я пытаюсь понять точку зрения собеседника, а не переубедить его.' },
+      { item: 79, a: 'Если я делаю что-либо исключительно для себя, мне бывает неловко.', b: 'Я не испытываю неловкости в такой ситуации.' },
+      { item: 80, a: 'Я считаю себя творцом своего будущего.', b: 'Вряд ли я сильно влияю на собственное будущее.' },
+      { item: 81, a: 'Выражение «добро должно быть с кулаками» я считаю правильным.', b: 'Вряд ли верно выражение «добро должно быть с кулаками».', },
+      { item: 82, a: 'По-моему, недостатки людей гораздо заметнее, чем их достоинства.', b: 'Достоинства человека увидеть гораздо легче, чем его недостатки.' },
+      { item: 83, a: 'Иногда я боюсь быть самим собой.', b: 'Я никогда не боюсь быть самим собой.' },
+      { item: 84, a: 'Я стараюсь не вспоминать о своих былых неприятностях.', b: 'Время от времени я склонен возвращаться к воспоминаниям о прошлых неудачах.' },
+      { item: 85, a: 'Я считаю, что целью жизни должно быть нечто значительное.', b: 'Я вовсе не считаю, что целью жизни непременно должно быть что-то значительное.' },
+      { item: 86, a: 'Люди стремятся к тому, чтобы понимать и доверять друг другу.', b: 'Замыкаясь в кругу собственных интересов, люди не понимают окружающих.' },
+      { item: 87, a: 'Я стараюсь не быть белой вороной.', b: 'Я позволяю себе быть белой вороной.' },
+      { item: 88, a: 'В доверительной беседе люди обычно искренни.', b: 'Даже в доверительной беседе человеку трудно быть искренним.' },
+      { item: 89, a: 'Бывает, что я стыжусь проявлять свои чувства.', b: 'Я никогда этого не стыжусь.' },
+      { item: 90, a: 'Я могу делать что-либо для других, не требуя, чтобы они это оценили.', b: 'Я вправе ожидать от людей, что они оценят то, что я для них делаю.' },
+      { item: 91, a: 'Я проявляю свое хорошее отношение к человеку независимо от того, взаимно ли оно.', b: 'Я редко проявляю свое расположение к людям, не будучи уверенным, что оно взаимно.' },
+      { item: 92, a: 'Я думаю, что в общении нужно открыто проявлять свое недовольство другими.', b: 'Мне кажется, что в общении люди должны скрывать взаимное недовольство.' },
+      { item: 93, a: 'Я мирюсь с противоречиями в самом себе.', b: 'Внутренние противоречия снижают мою самооценку.' },
+      { item: 94, a: 'Я стремлюсь открыто выражать свои чувства.', b: 'Думаю, что в открытом выражении чувств всегда есть элемент несдержанности.' },
+      { item: 95, a: 'Я уверен в себе.', b: 'Не могу сказать, что я уверен в себе.' },
+      { item: 96, a: 'Достижение счастья не может быть главной целью человеческих отношений.', b: 'Достижение счастья — главная цель человеческих отношений.' },
+      { item: 97, a: 'Меня любят, потому что я этого заслуживаю.', b: 'Меня любят, потому что я сам способен любить.' },
+      { item: 98, a: 'Несчастная любовь способна сделать жизнь невыносимой.', b: 'Жизнь без любви хуже, чем несчастная любовь.' },
+      { item: 99, a: 'Если разговор не удался, я пробую построить его по-иному.', b: 'Обычно в том, что разговор не сложился, виновна невнимательность собеседника.' },
+      { item: 100, a: 'Я стараюсь производить на людей хорошее впечатление.', b: 'Люди видят меня таким, каков я на самом деле.' }
+    ];
+
+    const samoalScaleConfig = [
+      { name: 'Ориентация во времени', a: [11, 27, 73, 80], b: [1, 17, 24, 36, 54, 63], multiplier: 1.5 },
+      { name: 'Ценности', a: [2, 18, 25, 28, 45, 61, 72, 85], b: [16, 37, 55, 64, 81, 96, 98], multiplier: 1 },
+      { name: 'Взгляд на природу человека', a: [7, 15, 41, 59, 69, 76, 86], b: [23, 50, 82], multiplier: 1.5 },
+      { name: 'Потребность в познании', a: [42, 53], b: [8, 24, 29, 33, 51, 54, 60, 70], multiplier: 1.5 },
+      { name: 'Креативность', a: [9, 13, 25, 28, 52, 61], b: [16, 33, 34, 43, 55, 64, 70, 71, 77], multiplier: 1 },
+      { name: 'Автономность', a: [9, 10, 32, 44, 75, 92], b: [5, 26, 31, 37, 56, 66, 68, 74, 87], multiplier: 1 },
+      { name: 'Спонтанность', a: [21, 39, 48, 91, 92, 94], b: [5, 31, 38, 57, 67, 74, 83, 87, 89], multiplier: 1 },
+      { name: 'Самопонимание', a: [13, 30, 47, 93], b: [4, 20, 31, 38, 66, 79], multiplier: 1.5 },
+      { name: 'Аутосимпатия', a: [21, 32, 58, 84, 95], b: [6, 14, 22, 40, 49, 67, 68, 79, 89, 97], multiplier: 1 },
+      { name: 'Контактность', a: [10, 35, 48, 53, 90, 92], b: [29, 46, 62, 78], multiplier: 1.5 },
+      { name: 'Гибкость в общении', a: [10, 32, 48, 99], b: [3, 12, 19, 29, 46, 65], multiplier: 1.5 }
+    ];
+
+    function renderSamoalTasks(){
+      const container = document.getElementById('samoalTasks');
+      container.innerHTML = samoalItems.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Пункт ${item.item}</div>
+          <div class="choice-grid">
+            <button type="button" class="choice-btn" data-subtest="samoal" data-item="${item.item}" data-value="a">а) ${item.a}</button>
+            <button type="button" class="choice-btn" data-subtest="samoal" data-item="${item.item}" data-value="b">б) ${item.b}</button>
+          </div>
+          <input id="samoal_answer_${item.item}" type="hidden" value="">
+        </div>
+      `).join('');
+    }
+
+    function computeSamoalSubscales(){
+      const answers = Object.fromEntries(samoalItems.map(item => [item.item, (document.getElementById(`samoal_answer_${item.item}`)?.value || '').trim()]));
+
+      return samoalScaleConfig.map(scale => {
+        const aHits = scale.a.filter(itemNum => answers[itemNum] === 'a').length;
+        const bHits = scale.b.filter(itemNum => answers[itemNum] === 'b').length;
+        const rawScore = aHits + bHits;
+        const adjustedScore = Number((rawScore * scale.multiplier).toFixed(2));
+        return {
+          participant_id: pidInput.value.trim(),
+          age: Number(ageInput.value),
+          gender: genderSelect.value,
+          methodology: 'SAMOAL',
+          subscale: scale.name,
+          raw_score: rawScore,
+          adjusted_score: adjustedScore,
+          multiplier: scale.multiplier,
+          answered_a_hits: aHits,
+          answered_b_hits: bHits,
+          total_keyed_items: scale.a.length + scale.b.length
+        };
+      });
+    }
+
+    function collectSamoalResults(){
+      resultsStore.samoal_items = samoalItems.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        methodology: 'SAMOAL',
+        item: item.item,
+        statement_a: item.a,
+        statement_b: item.b,
+        response: (document.getElementById(`samoal_answer_${item.item}`)?.value || '').trim()
+      }));
+      resultsStore.samoal_subscales = computeSamoalSubscales();
+    }
+
+    document.getElementById('samoalStart').addEventListener('click', () => {
+      renderSamoalTasks();
+      showScreen('screen-samoal-run');
+    });
+
+    document.getElementById('samoalFinish').addEventListener('click', () => {
+      collectSamoalResults();
+      showScreen('screen-coping-intro');
+    });
+
+    const copingItems = [
+      { item: 1, text: 'Сосредоточивался на том, что мне нужно делать дальше, на следующем шаге' },
+      { item: 2, text: 'Начинал что-то делать, зная, что это все равно не будет работать: главное – делать хоть что-нибудь' },
+      { item: 3, text: 'Пытался склонить вышестоящих к тому, чтобы они изменили свое мнение' },
+      { item: 4, text: 'Говорил с другими, чтобы больше узнать о ситуации' },
+      { item: 5, text: 'Критиковал и укорял себя' },
+      { item: 6, text: 'Пытался не сжигать за собой мосты' },
+      { item: 7, text: 'Надеялся на чудо' },
+      { item: 8, text: 'Смирялся с судьбой: бывает, что мне не везет' },
+      { item: 9, text: 'Вел себя, как будто ничего не произошло' },
+      { item: 10, text: 'Старался не показывать своих чувств' },
+      { item: 11, text: 'Пытался увидеть плюсы этой ситуации' },
+      { item: 12, text: 'Спал больше обычного' },
+      { item: 13, text: 'Срывал свою досаду на тех, кто навлек на меня проблемы' },
+      { item: 14, text: 'Искал сочувствия и понимания у кого-нибудь' },
+      { item: 15, text: 'Во мне возникла потребность выразить себя творчески' },
+      { item: 16, text: 'Пытался забыть все это' },
+      { item: 17, text: 'Обращался за помощью к специалистам' },
+      { item: 18, text: 'Менялся или рос как личность в положительную сторону' },
+      { item: 19, text: 'Извинялся или старался все загладить' },
+      { item: 20, text: 'Составлял план действий' },
+      { item: 21, text: 'Старался дать какой-то выход своим чувствам' },
+      { item: 22, text: 'Понимал, что я сам вызывал эту проблему' },
+      { item: 23, text: 'Набирался опыта в этой ситуации' },
+      { item: 24, text: 'Говорил с кем-либо, кто мог конкретно помочь в этой ситуации' },
+      { item: 25, text: 'Пытался улучшить свое самочувствие едой, выпивкой, курением или лекарствами' },
+      { item: 26, text: 'Рисковал напропалую' },
+      { item: 27, text: 'Старался действовать не слишком поспешно, доверяясь первому порыву' },
+      { item: 28, text: 'Находил новую веру во что-то' },
+      { item: 29, text: 'Вновь открывал для себя что-то важное' },
+      { item: 30, text: 'Что-то менял так, что все улаживалось' },
+      { item: 31, text: 'В целом избегал общения с людьми' },
+      { item: 32, text: 'Не допускал это до себя, стараясь об этом особенно не задумываться' },
+      { item: 33, text: 'Спрашивал совета у родственника или друга, которых уважал' },
+      { item: 34, text: 'Старался, чтобы другие не узнали, как плохо обстоят дела' },
+      { item: 35, text: 'Отказывался воспринимать это слишком серьезно' },
+      { item: 36, text: 'Говорил с кем-то о том, что я чувствую' },
+      { item: 37, text: 'Стоял на своем и боролся за то, что хотел' },
+      { item: 38, text: 'Вымещал это на других людях' },
+      { item: 39, text: 'Пользовался прошлым опытом – мне приходилось уже попадать в такие ситуации' },
+      { item: 40, text: 'Знал, что надо делать, и удваивал свои усилия, чтобы все наладить' },
+      { item: 41, text: 'Отказывался верить, что это действительно произошло' },
+      { item: 42, text: 'Я давал себе обещание, что в следующий раз все будет по-другому' },
+      { item: 43, text: 'Находил пару других способов решения проблемы' },
+      { item: 44, text: 'Старался, чтобы мои эмоции не слишком мешали мне в других делах' },
+      { item: 45, text: 'Что-то менял в себе' },
+      { item: 46, text: 'Хотел, чтобы все это скорее как-то образовалось или кончилось' },
+      { item: 47, text: 'Представлял себе, фантазировал, как все это могло бы обернуться' },
+      { item: 48, text: 'Молился' },
+      { item: 49, text: 'Прокручивал в уме, что мне сказать или сделать' },
+      { item: 50, text: 'Думал о том, как бы в данной ситуации действовал человек, которым я восхищаюсь, и старался подражать ему' }
+    ];
+
+    const copingScaleItems = {
+      'Конфронтация': [2, 3, 13, 21, 26, 37],
+      'Дистанцирование': [8, 9, 11, 16, 32, 35],
+      'Самоконтроль': [6, 10, 27, 34, 44, 49, 50],
+      'Поиск социальной поддержки': [4, 14, 17, 24, 33, 36],
+      'Принятие ответственности': [5, 19, 22, 42],
+      'Бегство-избегание': [7, 12, 25, 31, 38, 41, 46, 47],
+      'Планирование решения проблемы': [1, 20, 30, 39, 40, 43],
+      'Положительная переоценка': [15, 18, 23, 28, 29, 45, 48]
+    };
+
+    const copingNorms = {
+      male: {
+        'до 20': {
+          'Конфронтация': {0:22,1:26,2:29,3:32,4:35,5:38,6:41,7:45,8:48,9:51,10:54,11:57,12:60,13:63,14:67,15:70,16:73,17:76,18:79},
+          'Дистанцирование': {0:24,1:27,2:30,3:33,4:37,5:40,6:43,7:46,8:49,9:52,10:56,11:59,12:62,13:65,14:68,15:71,16:75,17:78,18:81},
+          'Самоконтроль': {0:7,1:10,2:13,3:16,4:19,5:22,6:25,7:28,8:31,9:34,10:37,11:41,12:44,13:47,14:50,15:53,16:56,17:59,18:62,19:65,20:68,21:71},
+          'Поиск социальной поддержки': {0:18,1:21,2:24,3:27,4:30,5:33,6:36,7:39,8:42,9:45,10:48,11:51,12:54,13:57,14:60,15:63,16:66,17:69,18:72},
+          'Принятие ответственности': {0:20,1:24,2:28,3:31,4:35,5:39,6:43,7:47,8:51,9:55,10:59,11:63,12:67},
+          'Бегство-избегание': {0:27,1:29,2:31,3:34,4:36,5:38,6:40,7:43,8:45,9:47,10:49,11:52,12:54,13:56,14:58,15:61,16:63,17:65,18:67,19:69,20:72,21:74,22:76,23:78,24:81},
+          'Планирование решения проблемы': {0:11,1:14,2:17,3:20,4:24,5:27,6:30,7:33,8:37,9:40,10:43,11:46,12:49,13:53,14:56,15:59,16:62,17:66,18:69},
+          'Положительная переоценка': {0:18,1:21,2:24,3:26,4:29,5:32,6:34,7:37,8:40,9:42,10:45,11:48,12:51,13:53,14:56,15:59,16:61,17:64,18:67,19:69,20:72,21:75}
+        },
+        '21-30': {
+          'Конфронтация': {0:22,1:25,2:28,3:32,4:35,5:38,6:42,7:45,8:48,9:51,10:55,11:58,12:61,13:64,14:68,15:71,16:74,17:77,18:81},
+          'Дистанцирование': {0:22,1:26,2:29,3:32,4:35,5:38,6:41,7:44,8:48,9:51,10:54,11:57,12:60,13:63,14:67,15:70,16:73,17:76,18:79},
+          'Самоконтроль': {0:8,1:11,2:14,3:17,4:20,5:23,6:26,7:29,8:32,9:35,10:38,11:41,12:44,13:47,14:50,15:52,16:55,17:58,18:61,19:64,20:67,21:70},
+          'Поиск социальной поддержки': {0:10,1:14,2:17,3:21,4:24,5:28,6:31,7:35,8:38,9:42,10:45,11:49,12:52,13:56,14:59,15:63,16:66,17:70,18:73},
+          'Принятие ответственности': {0:20,1:24,2:28,3:31,4:35,5:39,6:43,7:46,8:50,9:54,10:58,11:61,12:65},
+          'Бегство-избегание': {0:27,1:29,2:31,3:34,4:36,5:38,6:41,7:43,8:45,9:48,10:50,11:52,12:54,13:57,14:59,15:61,16:64,17:66,18:68,19:71,20:73,21:75,22:77,23:80,24:82},
+          'Планирование решения проблемы': {0:7,1:11,2:14,3:17,4:21,5:24,6:28,7:31,8:34,9:38,10:41,11:45,12:48,13:51,14:55,15:58,16:62,17:65,18:68},
+          'Положительная переоценка': {0:14,1:17,2:20,3:23,4:26,5:29,6:31,7:34,8:37,9:40,10:43,11:46,12:49,13:52,14:54,15:57,16:60,17:63,18:66,19:69,20:72,21:75}
+        },
+        '31-45': {
+          'Конфронтация': {0:15,1:19,2:23,3:27,4:31,5:36,6:40,7:44,8:48,9:52,10:56,11:60,12:64,13:68,14:72,15:76,16:80,17:84,18:89},
+          'Дистанцирование': {0:14,1:18,2:21,3:25,4:29,5:33,6:37,7:41,8:45,9:49,10:53,11:56,12:60,13:64,14:68,15:72,16:76,17:80,18:84},
+          'Самоконтроль': {0:3,1:7,2:10,3:14,4:17,5:21,6:24,7:28,8:31,9:35,10:39,11:42,12:46,13:49,14:53,15:56,16:60,17:63,18:67,19:70,20:74,21:77},
+          'Поиск социальной поддержки': {0:12,1:15,2:19,3:22,4:25,5:29,6:32,7:36,8:39,9:43,10:46,11:49,12:53,13:56,14:60,15:63,16:67,17:70,18:73},
+          'Принятие ответственности': {0:18,1:22,2:27,3:31,4:35,5:39,6:43,7:48,8:52,9:56,10:60,11:65,12:69},
+          'Бегство-избегание': {0:23,1:25,2:28,3:31,4:33,5:36,6:38,7:41,8:44,9:46,10:49,11:51,12:54,13:57,14:59,15:62,16:65,17:67,18:70,19:72,20:75,21:78,22:80,23:83,24:85},
+          'Планирование решения проблемы': {0:9,1:13,2:16,3:19,4:22,5:25,6:29,7:32,8:35,9:38,10:42,11:45,12:48,13:51,14:55,15:58,16:61,17:64,18:68},
+          'Положительная переоценка': {0:13,1:16,2:19,3:22,4:26,5:29,6:32,7:35,8:38,9:41,10:45,11:48,12:51,13:54,14:57,15:61,16:64,17:67,18:70,19:73,20:76,21:80}
+        },
+        '46-60': {
+          'Конфронтация': {0:14,1:18,2:22,3:26,4:30,5:34,6:38,7:42,8:46,9:50,10:53,11:57,12:61,13:65,14:69,15:73,16:77,17:81,18:85},
+          'Дистанцирование': {0:21,1:24,2:27,3:31,4:34,5:38,6:41,7:44,8:48,9:51,10:54,11:58,12:61,13:64,14:68,15:71,16:74,17:78,18:81},
+          'Самоконтроль': {0:9,1:12,2:15,3:18,4:21,5:24,6:27,7:30,8:33,9:36,10:39,11:42,12:45,13:48,14:51,15:54,16:57,17:60,18:63,19:66,20:69,21:72},
+          'Поиск социальной поддержки': {0:19,1:22,2:25,3:28,4:31,5:34,6:37,7:40,8:43,9:46,10:48,11:51,12:54,13:57,14:60,15:63,16:66,17:69,18:72},
+          'Принятие ответственности': {0:22,1:25,2:29,3:33,4:36,5:40,6:44,7:47,8:51,9:55,10:58,11:62,12:66},
+          'Бегство-избегание': {0:21,1:24,2:26,3:29,4:32,5:35,6:37,7:40,8:43,9:46,10:49,11:51,12:54,13:57,14:60,15:62,16:65,17:68,18:71,19:73,20:76,21:79,22:82,23:85,24:87},
+          'Планирование решения проблемы': {0:9,1:12,2:15,3:19,4:22,5:25,6:28,7:32,8:35,9:38,10:42,11:45,12:48,13:51,14:55,15:58,16:61,17:65,18:68},
+          'Положительная переоценка': {0:20,1:22,2:25,3:27,4:30,5:33,6:35,7:38,8:40,9:43,10:45,11:48,12:50,13:53,14:55,15:58,16:60,17:63,18:65,19:68,20:70,21:73}
+        }
+      },
+      female: {
+        'до 20': {
+          'Конфронтация': {0:16,1:20,2:24,3:28,4:32,5:36,6:39,7:43,8:47,9:51,10:55,11:59,12:63,13:67,14:71,15:75,16:78,17:82,18:86},
+          'Дистанцирование': {0:21,1:24,2:28,3:31,4:34,5:38,6:41,7:45,8:48,9:51,10:55,11:58,12:61,13:65,14:68,15:72,16:75,17:78,18:82},
+          'Самоконтроль': {0:4,1:8,2:11,3:15,4:18,5:21,6:25,7:28,8:32,9:35,10:38,11:42,12:45,13:49,14:52,15:55,16:59,17:62,18:66,19:69,20:72,21:76},
+          'Поиск социальной поддержки': {0:15,1:19,2:22,3:25,4:28,5:31,6:34,7:37,8:40,9:43,10:46,11:49,12:52,13:55,14:58,15:62,16:65,17:68,18:71},
+          'Принятие ответственности': {0:17,1:21,2:25,3:30,4:34,5:39,6:43,7:47,8:52,9:56,10:61,11:65,12:70},
+          'Бегство-избегание': {0:21,1:24,2:26,3:29,4:31,5:34,6:37,7:39,8:42,9:45,10:47,11:50,12:53,13:55,14:58,15:61,16:63,17:66,18:68,19:71,20:74,21:76,22:79,23:82,24:84},
+          'Планирование решения проблемы': {0:13,1:16,2:19,3:22,4:25,5:28,6:32,7:35,8:38,9:41,10:44,11:47,12:50,13:53,14:57,15:60,16:63,17:66,18:69},
+          'Положительная переоценка': {0:18,1:21,2:24,3:26,4:29,5:32,6:34,7:37,8:40,9:42,10:45,11:48,12:50,13:53,14:56,15:58,16:61,17:64,18:66,19:69,20:72,21:74}
+        },
+        '21-30': {
+          'Конфронтация': {0:22,1:26,2:29,3:32,4:35,5:39,6:42,7:45,8:48,9:52,10:55,11:58,12:61,13:64,14:68,15:71,16:74,17:77,18:81},
+          'Дистанцирование': {0:24,1:27,2:30,3:33,4:36,5:39,6:42,7:45,8:48,9:52,10:55,11:58,12:61,13:64,14:67,15:70,16:73,17:76,18:79},
+          'Самоконтроль': {0:6,1:9,2:12,3:15,4:19,5:22,6:25,7:28,8:31,9:34,10:37,11:40,12:43,13:46,14:49,15:52,16:55,17:58,18:62,19:65,20:68,21:71},
+          'Поиск социальной поддержки': {0:13,1:16,2:19,3:22,4:25,5:29,6:32,7:35,8:38,9:41,10:44,11:47,12:51,13:54,14:57,15:60,16:63,17:66,18:69},
+          'Принятие ответственности': {0:18,1:22,2:26,3:30,4:34,5:38,6:42,7:46,8:50,9:54,10:58,11:62,12:66},
+          'Бегство-избегание': {0:25,1:28,2:30,3:32,4:35,5:37,6:39,7:42,8:44,9:46,10:48,11:51,12:53,13:55,14:58,15:60,16:62,17:65,18:67,19:69,20:71,21:74,22:76,23:78,24:81},
+          'Планирование решения проблемы': {0:11,1:14,2:18,3:21,4:24,5:27,6:30,7:33,8:36,9:40,10:43,11:46,12:49,13:52,14:55,15:59,16:62,17:65,18:68},
+          'Положительная переоценка': {0:14,1:17,2:20,3:23,4:25,5:28,6:31,7:34,8:36,9:39,10:42,11:45,12:47,13:50,14:53,15:56,16:58,17:61,18:64,19:67,20:69,21:72}
+        },
+        '31-45': {
+          'Конфронтация': {0:17,1:21,2:24,3:28,4:32,5:35,6:39,7:43,8:46,9:50,10:54,11:57,12:61,13:65,14:68,15:72,16:76,17:79,18:83},
+          'Дистанцирование': {0:19,1:22,2:26,3:29,4:32,5:36,6:39,7:43,8:46,9:50,10:53,11:57,12:60,13:64,14:67,15:71,16:74,17:78,18:81},
+          'Самоконтроль': {0:1,1:4,2:8,3:12,4:15,5:19,6:23,7:27,8:30,9:34,10:38,11:41,12:45,13:49,14:53,15:56,16:60,17:64,18:67,19:71,20:75,21:78},
+          'Поиск социальной поддержки': {0:12,1:15,2:18,3:21,4:25,5:28,6:31,7:34,8:37,9:40,10:44,11:47,12:50,13:53,14:56,15:59,16:63,17:66,18:69},
+          'Принятие ответственности': {0:16,1:20,2:25,3:30,4:34,5:39,6:43,7:48,8:52,9:57,10:61,11:66,12:70},
+          'Бегство-избегание': {0:16,1:19,2:22,3:25,4:28,5:31,6:34,7:37,8:40,9:43,10:46,11:49,12:52,13:55,14:58,15:61,16:64,17:67,18:70,19:73,20:75,21:78,22:81,23:84,24:87},
+          'Планирование решения проблемы': {0:6,1:9,2:13,3:16,4:20,5:24,6:27,7:31,8:35,9:38,10:42,11:45,12:49,13:53,14:56,15:60,16:63,17:67,18:71},
+          'Положительная переоценка': {0:13,1:16,2:19,3:22,4:24,5:27,6:30,7:33,8:36,9:39,10:42,11:45,12:47,13:50,14:53,15:56,16:59,17:62,18:65,19:68,20:70,21:73}
+        },
+        '46-60': {
+          'Конфронтация': {0:19,1:23,2:26,3:29,4:33,5:36,6:40,7:43,8:46,9:50,10:53,11:57,12:60,13:64,14:67,15:70,16:74,17:77,18:81},
+          'Дистанцирование': {0:19,1:23,2:26,3:29,4:32,5:36,6:39,7:42,8:45,9:49,10:52,11:55,12:59,13:62,14:65,15:68,16:72,17:75,18:78},
+          'Самоконтроль': {0:8,1:11,2:14,3:17,4:20,5:24,6:27,7:30,8:33,9:36,10:39,11:42,12:45,13:49,14:52,15:55,16:58,17:61,18:64,19:67,20:70,21:73},
+          'Поиск социальной поддержки': {0:20,1:22,2:25,3:28,4:31,5:33,6:36,7:39,8:41,9:44,10:47,11:49,12:52,13:55,14:57,15:60,16:63,17:66,18:68},
+          'Принятие ответственности': {0:19,1:23,2:27,3:31,4:35,5:39,6:43,7:47,8:51,9:55,10:59,11:63,12:67},
+          'Бегство-избегание': {0:23,1:25,2:28,3:30,4:32,5:35,6:37,7:40,8:42,9:44,10:47,11:49,12:52,13:54,14:57,15:59,16:61,17:64,18:66,19:69,20:71,21:74,22:76,23:78,24:81},
+          'Планирование решения проблемы': {0:12,1:15,2:18,3:21,4:24,5:28,6:31,7:34,8:37,9:40,10:43,11:46,12:49,13:52,14:56,15:59,16:62,17:65,18:68},
+          'Положительная переоценка': {0:17,1:20,2:22,3:25,4:27,5:30,6:32,7:35,8:37,9:40,10:42,11:45,12:47,13:50,14:52,15:55,16:57,17:60,18:62,19:65,20:67,21:70}
+        }
+      }
+    };
+
+    function getCopingGenderKey(){
+      const val = (genderSelect.value || '').toLowerCase().trim();
+      if(val === 'male' || val === 'm' || val === 'man' || val.includes('муж')) return 'male';
+      if(val === 'female' || val === 'f' || val === 'woman' || val.includes('жен')) return 'female';
+      return null;
+    }
+
+    function getCopingAgeGroup(){
+      const age = Number(ageInput.value);
+      if(age <= 20) return 'до 20';
+      if(age <= 30) return '21-30';
+      if(age <= 45) return '31-45';
+      return '46-60';
+    }
+
+    function interpretTScore(score){
+      if(score < 40) return 'редкое использование';
+      if(score <= 60) return 'умеренное использование';
+      return 'выраженное предпочтение';
+    }
+
+    function renderCopingTasks(){
+      const container = document.getElementById('copingTasks');
+      container.innerHTML = copingItems.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Утверждение ${item.item}</div>
+          <div class="text" style="margin-bottom:var(--space-3);">${item.text}</div>
+          <div class="choice-grid">
+            ${[
+              {v:'0',t:'0 — никогда'},
+              {v:'1',t:'1 — редко'},
+              {v:'2',t:'2 — иногда'},
+              {v:'3',t:'3 — часто'}
+            ].map(opt => `<button type="button" class="choice-btn" data-subtest="coping" data-item="${item.item}" data-value="${opt.v}">${opt.t}</button>`).join('')}
+          </div>
+          <input id="coping_answer_${item.item}" type="hidden" value="">
+        </div>
+      `).join('');
+    }
+
+    function collectCopingResults(){
+      const genderKey = getCopingGenderKey();
+      const ageGroup = getCopingAgeGroup();
+      const responses = Object.fromEntries(copingItems.map(item => [item.item, Number(document.getElementById(`coping_answer_${item.item}`)?.value || 0)]));
+
+      resultsStore.coping_items = copingItems.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        methodology: 'ССП',
+        item: item.item,
+        statement: item.text,
+        response_score: Number(document.getElementById(`coping_answer_${item.item}`)?.value || ''),
+        response_label: ['никогда','редко','иногда','часто'][Number(document.getElementById(`coping_answer_${item.item}`)?.value || 0)] || ''
+      }));
+
+      resultsStore.coping_scales = Object.entries(copingScaleItems).map(([scaleName, itemNums]) => {
+        const rawScore = itemNums.reduce((sum, itemNum) => sum + (responses[itemNum] || 0), 0);
+        const tScore = genderKey && copingNorms[genderKey]?.[ageGroup]?.[scaleName]?.[rawScore] != null
+          ? copingNorms[genderKey][ageGroup][scaleName][rawScore]
+          : null;
+        return {
+          participant_id: pidInput.value.trim(),
+          age: Number(ageInput.value),
+          gender: genderSelect.value,
+          age_group_norm: ageGroup,
+          gender_norm: genderKey,
+          methodology: 'ССП',
+          scale: scaleName,
+          raw_score: rawScore,
+          t_score: tScore,
+          interpretation: tScore == null ? 'норма не определена' : interpretTScore(tScore),
+          keyed_items: itemNums.join(', ')
+        };
+      });
+    }
+
+    document.getElementById('copingStart').addEventListener('click', () => {
+      renderCopingTasks();
+      showScreen('screen-coping-run');
+    });
+
+    document.getElementById('copingFinish').addEventListener('click', () => {
+      collectCopingResults();
+      showScreen('screen-emin-intro');
+    });
+
+    const eminItems = [
+      { item: 1, text: 'Я замечаю, когда близкий человек переживает, даже если он (она) пытается это скрыть' },
+      { item: 2, text: 'Если человек на меня обижается, я не знаю, как восстановить с ним хорошие отношения' },
+      { item: 3, text: 'Мне легко догадаться о чувствах человека по выражению его лица' },
+      { item: 4, text: 'Я хорошо знаю, чем заняться, чтобы улучшить себе настроение' },
+      { item: 5, text: 'У меня обычно не получается повлиять на эмоциональное состояние своего собеседника' },
+      { item: 6, text: 'Когда я раздражаюсь, то не могу сдержаться, и говорю всё, что думаю' },
+      { item: 7, text: 'Я хорошо понимаю, почему мне нравятся или не нравятся те или иные люди' },
+      { item: 8, text: 'Я не сразу замечаю, когда начинаю злиться' },
+      { item: 9, text: 'Я умею улучшить настроение окружающих' },
+      { item: 10, text: 'Если я увлекаюсь разговором, то говорю слишком громко и активно жестикулирую' },
+      { item: 11, text: 'Я понимаю душевное состояние некоторых людей без слов' },
+      { item: 12, text: 'В экстремальной ситуации я не могу усилием воли взять себя в руки' },
+      { item: 13, text: 'Я легко понимаю мимику и жесты других людей' },
+      { item: 14, text: 'Когда я злюсь, я знаю, почему' },
+      { item: 15, text: 'Я знаю, как ободрить человека, находящегося в тяжелой ситуации' },
+      { item: 16, text: 'Окружающие считают меня слишком эмоциональным человеком' },
+      { item: 17, text: 'Я способен успокоить близких, когда они находятся в напряжённом состоянии' },
+      { item: 18, text: 'Мне бывает трудно описать, что я чувствую по отношению к другим' },
+      { item: 19, text: 'Если я смущаюсь при общении с незнакомыми людьми, то могу это скрыть' },
+      { item: 20, text: 'Глядя на человека, я легко могу понять его эмоциональное состояние' },
+      { item: 21, text: 'Я контролирую выражение чувств на своем лице' },
+      { item: 22, text: 'Бывает, что я не понимаю, почему испытываю то или иное чувство' },
+      { item: 23, text: 'В критических ситуациях я умею контролировать выражение своих эмоций' },
+      { item: 24, text: 'Если надо, я могу разозлить человека' },
+      { item: 25, text: 'Когда я испытываю положительные эмоции, я знаю, как поддержать это состояние' },
+      { item: 26, text: 'Как правило, я понимаю, какую эмоцию испытываю' },
+      { item: 27, text: 'Если собеседник пытается скрыть свои эмоции, я сразу чувствую это' },
+      { item: 28, text: 'Я знаю как успокоиться, если я разозлился' },
+      { item: 29, text: 'Можно определить, что чувствует человек, просто прислушиваясь к звучанию его голоса' },
+      { item: 30, text: 'Я не умею управлять эмоциями других людей' },
+      { item: 31, text: 'Мне трудно отличить чувство вины от чувства стыда' },
+      { item: 32, text: 'Я умею точно угадывать, что чувствуют мои знакомые' },
+      { item: 33, text: 'Мне трудно справляться с плохим настроением' },
+      { item: 34, text: 'Если внимательно следить за выражением лица человека, то можно понять, какие эмоции он скрывает' },
+      { item: 35, text: 'Я не нахожу слов, чтобы описать свои чувства друзьям' },
+      { item: 36, text: 'Мне удаётся поддержать людей, которые делятся со мной своими переживаниями' },
+      { item: 37, text: 'Я умею контролировать свои эмоции' },
+      { item: 38, text: 'Если мой собеседник начинает раздражаться, я подчас замечаю это слишком поздно' },
+      { item: 39, text: 'По интонациям моего голоса легко догадаться о том, что я чувствую' },
+      { item: 40, text: 'Если близкий человек плачет, я теряюсь' },
+      { item: 41, text: 'Мне бывает весело или грустно без всякой причины' },
+      { item: 42, text: 'Мне трудно предвидеть смену настроения у окружающих меня людей' },
+      { item: 43, text: 'Я не умею преодолевать страх' },
+      { item: 44, text: 'Бывает, что я хочу поддержать человека, а он этого не чувствует, не понимает' },
+      { item: 45, text: 'У меня бывают чувства, которые я не могу точно определить' },
+      { item: 46, text: 'Я не понимаю, почему некоторые люди на меня обижаются' }
+    ];
+
+    const eminDirect = new Set([1,3,4,7,9,11,13,14,15,17,19,20,21,23,24,25,26,27,28,29,32,34,36,37]);
+    const eminReverse = new Set([2,5,6,8,10,12,16,18,22,30,31,33,35,38,39,40,41,42,43,44,45,46]);
+    const eminSubscales = {
+      'МП': [1,3,11,13,20,27,29,32,34,38,42,46],
+      'МУ': [2,5,9,15,17,24,30,36,44],
+      'ВЭ': [6,10,16,19,21,23,39],
+      'ВУ': [4,12,25,28,33,37,43],
+      'ВП': [7,8,14,18,22,26,31,35,41,45]
+    };
+
+    function renderEminTasks(){
+      const container = document.getElementById('eminTasks');
+      container.innerHTML = eminItems.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Утверждение ${item.item}</div>
+          <div class="text" style="margin-bottom:var(--space-3);">${item.text}</div>
+          <div class="choice-grid">
+            ${[
+              {v:'0',t:'Совсем не согласен'},
+              {v:'1',t:'Скорее не согласен'},
+              {v:'2',t:'Скорее согласен'},
+              {v:'3',t:'Полностью согласен'}
+            ].map(opt => `<button type="button" class="choice-btn" data-subtest="emin" data-item="${item.item}" data-value="${opt.v}">${opt.t}</button>`).join('')}
+          </div>
+          <input id="emin_answer_${item.item}" type="hidden" value="">
+        </div>
+      `).join('');
+    }
+
+    function scoreEminItem(itemNum, response){
+      if(response === '' || response == null) return null;
+      const val = Number(response);
+      if(eminDirect.has(itemNum)) return val;
+      if(eminReverse.has(itemNum)) return 3 - val;
+      return null;
+    }
+
+    function collectEminResults(){
+      const rawResponses = Object.fromEntries(eminItems.map(item => [item.item, document.getElementById(`emin_answer_${item.item}`)?.value ?? '']));
+      const scoredResponses = Object.fromEntries(eminItems.map(item => [item.item, scoreEminItem(item.item, rawResponses[item.item])]));
+
+      resultsStore.emin_items = eminItems.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        methodology: 'ЭмИн',
+        item: item.item,
+        statement: item.text,
+        raw_response: rawResponses[item.item] === '' ? '' : Number(rawResponses[item.item]),
+        raw_response_label: ['совсем не согласен','скорее не согласен','скорее согласен','полностью согласен'][Number(rawResponses[item.item])] || '',
+        key_direction: eminDirect.has(item.item) ? 'direct' : 'reverse',
+        scored_value: scoredResponses[item.item]
+      }));
+
+      const sub = {};
+      Object.entries(eminSubscales).forEach(([name, items]) => {
+        sub[name] = items.reduce((sum, itemNum) => sum + (scoredResponses[itemNum] ?? 0), 0);
+      });
+
+      const scales = {
+        'МП': sub['МП'],
+        'МУ': sub['МУ'],
+        'ВЭ': sub['ВЭ'],
+        'ВУ': sub['ВУ'],
+        'ВП': sub['ВП'],
+        'МЭИ': sub['МП'] + sub['МУ'],
+        'ВЭИ': sub['ВП'] + sub['ВУ'] + sub['ВЭ'],
+        'ПЭ': sub['МП'] + sub['ВП'],
+        'УЭ': sub['МУ'] + sub['ВУ'] + sub['ВЭ'],
+        'ОЭИ': sub['МП'] + sub['МУ'] + sub['ВП'] + sub['ВУ'] + sub['ВЭ']
+      };
+
+      const eminNorms = {
+        'МП': [
+          { min: 0, max: 19, label: 'очень низкое значение' },
+          { min: 20, max: 22, label: 'низкое значение' },
+          { min: 23, max: 26, label: 'среднее значение' },
+          { min: 27, max: 30, label: 'высокое значение' },
+          { min: 31, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'МУ': [
+          { min: 0, max: 14, label: 'очень низкое значение' },
+          { min: 15, max: 17, label: 'низкое значение' },
+          { min: 18, max: 21, label: 'среднее значение' },
+          { min: 22, max: 24, label: 'высокое значение' },
+          { min: 25, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'ВП': [
+          { min: 0, max: 13, label: 'очень низкое значение' },
+          { min: 14, max: 16, label: 'низкое значение' },
+          { min: 17, max: 21, label: 'среднее значение' },
+          { min: 22, max: 25, label: 'высокое значение' },
+          { min: 26, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'ВУ': [
+          { min: 0, max: 9, label: 'очень низкое значение' },
+          { min: 10, max: 12, label: 'низкое значение' },
+          { min: 13, max: 15, label: 'среднее значение' },
+          { min: 16, max: 17, label: 'высокое значение' },
+          { min: 18, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'ВЭ': [
+          { min: 0, max: 6, label: 'очень низкое значение' },
+          { min: 7, max: 9, label: 'низкое значение' },
+          { min: 10, max: 12, label: 'среднее значение' },
+          { min: 13, max: 15, label: 'высокое значение' },
+          { min: 16, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'МЭИ': [
+          { min: 0, max: 34, label: 'очень низкое значение' },
+          { min: 35, max: 39, label: 'низкое значение' },
+          { min: 40, max: 46, label: 'среднее значение' },
+          { min: 47, max: 52, label: 'высокое значение' },
+          { min: 53, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'ВЭИ': [
+          { min: 0, max: 33, label: 'очень низкое значение' },
+          { min: 34, max: 38, label: 'низкое значение' },
+          { min: 39, max: 47, label: 'среднее значение' },
+          { min: 48, max: 54, label: 'высокое значение' },
+          { min: 55, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'ПЭ': [
+          { min: 0, max: 34, label: 'очень низкое значение' },
+          { min: 35, max: 39, label: 'низкое значение' },
+          { min: 40, max: 47, label: 'среднее значение' },
+          { min: 48, max: 53, label: 'высокое значение' },
+          { min: 54, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'УЭ': [
+          { min: 0, max: 33, label: 'очень низкое значение' },
+          { min: 34, max: 39, label: 'низкое значение' },
+          { min: 40, max: 47, label: 'среднее значение' },
+          { min: 48, max: 53, label: 'высокое значение' },
+          { min: 54, max: Infinity, label: 'очень высокое значение' }
+        ],
+        'ОЭИ': [
+          { min: 0, max: 71, label: 'очень низкое значение' },
+          { min: 72, max: 78, label: 'низкое значение' },
+          { min: 79, max: 92, label: 'среднее значение' },
+          { min: 93, max: 104, label: 'высокое значение' },
+          { min: 105, max: Infinity, label: 'очень высокое значение' }
+        ]
+      };
+
+      function interpretEminNorm(scale, value){
+        const ranges = eminNorms[scale] || [];
+        const found = ranges.find(r => value >= r.min && value <= r.max);
+        return found ? found.label : '';
+      }
+
+      resultsStore.emin_scales = Object.entries(scales).map(([scale, value]) => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        methodology: 'ЭмИн',
+        scale,
+        score: value,
+        interpretation: interpretEminNorm(scale, value)
+      }));
+    }
+
+    document.getElementById('eminStart').addEventListener('click', () => {
+      renderEminTasks();
+      showScreen('screen-emin-run');
+    });
+
+    window.finishEmin = function(){
+      collectEminResults();
+      renderResultsPreview();
+      if(typeof renderInterpretationGrid === 'function') renderInterpretationGrid();
+      showScreen('screen-finish');
+    };
+
+    document.getElementById('eminFinish').addEventListener('click', window.finishEmin);
+
+
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('.scale-chip');
+      if(chip){
+        openScaleDialog(chip.dataset.method, chip.dataset.scale);
+      }
+    });
+
+    document.getElementById('scaleDialogClose').addEventListener('click', () => {
+      document.getElementById('scaleDialog').close();
+    });
+
+
+    // IST4
+    const subtest4Items = [
+      { item: 1, words: ['бедность','опасность','голод','болезнь','страх','жажда'], correct_answer: '36' },
+      { item: 2, words: ['характер','симптом','система','желание','признак','диагноз'], correct_answer: '25' },
+      { item: 3, words: ['море','водоросль','медуза','дельфин','мусор','кит'], correct_answer: '46' },
+      { item: 4, words: ['прикосновение','духи','нос','вкус','раздражение','аромат'], correct_answer: '46' },
+      { item: 5, words: ['точка','вершина','луг','долина','башня','поле'], correct_answer: '36' },
+      { item: 6, words: ['крест','мечеть','башня','алтарь','костел','колокол'], correct_answer: '25' },
+      { item: 7, words: ['канистра','пепельница','рюкзак','урна','ваза','кастрюля'], correct_answer: '24' },
+      { item: 8, words: ['бегемот','бабочка','черепаха','дождевой червь','страус','еж'], correct_answer: '16' },
+      { item: 9, words: ['стирать','красить','складывать','полировать','чистить','сушить'], correct_answer: '15' },
+      { item: 10, words: ['история','филология','биология','экономика','педагогика','физика'], correct_answer: '36' },
+      { item: 11, words: ['самолет','пилот','камера хранения','багаж','стюардесса','машинист'], correct_answer: '26' },
+      { item: 12, words: ['кабель','телефон','кран','турбина','предохранитель','переключатель'], correct_answer: '36' },
+      { item: 13, words: ['линейка','вакуум','угол','температура','жара','градусник'], correct_answer: '16' },
+      { item: 14, words: ['предостережение','мир','эпоха','газета','школа','срок'], correct_answer: '36' },
+      { item: 15, words: ['улов','удочка','щука','невод','рыбацкая лодка','ракушка'], correct_answer: '24' },
+      { item: 16, words: ['куртка','застежка-молния','дверная задвижка','связка ключей','оконное стекло','платяной шкаф'], correct_answer: '23' },
+      { item: 17, words: ['мягкий','твердый','эластичный','круглый','теплый','жидкий'], correct_answer: '26' },
+      { item: 18, words: ['масло','яйца','хлеб','рис','творог','сельдь'], correct_answer: '15' },
+      { item: 19, words: ['сентиментальный','странный','поэтический','чувствительный','нежный','взбалмошный'], correct_answer: '14' },
+      { item: 20, words: ['научиться','приспособиться','остаться','присмотреться','адаптироваться','отдохнуть'], correct_answer: '25' }
+    ];
+
+    const subtest4State = {
+      durationSec: 8 * 60,
+      remainingSec: 8 * 60,
+      timerId: null,
+      expired: false,
+      startedAtUtc: null,
+      finishedAtUtc: null,
+      collected: false
+    };
+
+    function renderSubtest4Timer(){
+      document.getElementById('subtest4Timer').textContent = formatClock(Math.max(0, subtest4State.remainingSec));
+    }
+
+    function stopSubtest4Timer(){
+      if(subtest4State.timerId){
+        clearInterval(subtest4State.timerId);
+        subtest4State.timerId = null;
+      }
+    }
+
+    function renderSubtest4Tasks(){
+      const container = document.getElementById('subtest4Tasks');
+      container.innerHTML = subtest4Items.map(item => `
+        <div class="subtest-item">
+          <div class="subtest-item-head">Задание ${item.item}</div>
+          <div class="choice-grid">
+            ${item.words.map((word, idx) => `
+              <button type="button" class="choice-btn" data-subtest="4" data-item="${item.item}" data-value="${idx + 1}">
+                ${idx + 1}. ${word}
+              </button>
+            `).join('')}
+          </div>
+          <input id="subtest4_answer_${item.item}" type="hidden" value="">
+        </div>
+      `).join('');
+    }
+
+    function collectSubtest4Answers(reason){
+      if(subtest4State.collected) return;
+      subtest4State.collected = true;
+      subtest4State.finishedAtUtc = new Date().toISOString();
+      resultsStore.subtest4_items = subtest4Items.map(item => ({
+        participant_id: pidInput.value.trim(),
+        age: Number(ageInput.value),
+        gender: genderSelect.value,
+        subtest_code: 'subtest_4',
+        item: item.item,
+        words: item.words.join(' | '),
+        response: (document.getElementById(`subtest4_answer_${item.item}`)?.value || '').trim(),
+        response_type: 'pair_1_6',
+        correct_answer: item.correct_answer,
+        time_limit_sec: subtest4State.durationSec,
+        time_remaining_sec: subtest4State.remainingSec,
+        started_at_utc: subtest4State.startedAtUtc,
+        finished_at_utc: subtest4State.finishedAtUtc,
+        completion_reason: reason
+      }));
+    }
+
+    function completeSubtest4(reason){
+      stopSubtest4Timer();
+      collectSubtest4Answers(reason);
+      document.getElementById('subtest4TaskPlaceholder').style.display = 'none';
+      document.getElementById('subtest4TimeoutMessage').style.display = 'block';
+      document.getElementById('subtest4StatusText').textContent =
+        reason === 'timeout'
+          ? 'Время вышло. Ответы автоматически сохранены.'
+          : 'Этап завершён. Ответы сохранены.';
+    }
+
+    function expireSubtest4(){
+      subtest4State.expired = true;
+      subtest4State.remainingSec = 0;
+      renderSubtest4Timer();
+      completeSubtest4('timeout');
+    }
+
+    function startSubtest4(){
+      subtest4State.remainingSec = subtest4State.durationSec;
+      subtest4State.expired = false;
+      subtest4State.startedAtUtc = new Date().toISOString();
+      subtest4State.finishedAtUtc = null;
+      subtest4State.collected = false;
+      resultsStore.subtest4_items = [];
+
+      renderSubtest4Tasks();
+      document.getElementById('subtest4TaskPlaceholder').style.display = 'block';
+      document.getElementById('subtest4TimeoutMessage').style.display = 'none';
+
+      renderSubtest4Timer();
+      showScreen('screen-subtest4-run');
+
+      stopSubtest4Timer();
+      subtest4State.timerId = setInterval(() => {
+        subtest4State.remainingSec -= 1;
+        renderSubtest4Timer();
+        if(subtest4State.remainingSec <= 0) expireSubtest4();
+      }, 1000);
+    }
+
+    // Global choice handling for IST3 and IST4
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('.choice-btn');
+      if(!btn) return;
+
+      const subtest = btn.dataset.subtest;
+      const itemId = btn.dataset.item;
+      const value = btn.dataset.value;
+
+      if(subtest === '2'){
+        const hidden = document.getElementById(`subtest2_answer_${itemId}`);
+        if(hidden) hidden.value = value;
+        document.querySelectorAll(`.choice-btn[data-subtest="2"][data-item="${itemId}"]`)
+          .forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+
+      if(subtest === '3'){
+        const hidden = document.getElementById(`subtest3_answer_${itemId}`);
+        if(hidden) hidden.value = value;
+        document.querySelectorAll(`.choice-btn[data-subtest="3"][data-item="${itemId}"]`)
+          .forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+
+      if(subtest === '4'){
+        const hidden = document.getElementById(`subtest4_answer_${itemId}`);
+        if(!hidden) return;
+        const current = (hidden.value || '').trim();
+
+        if(current.includes(value)){
+          hidden.value = current.replace(value, '');
+        } else {
+          if(current.length >= 2) return;
+          hidden.value = (current + value).slice(0, 2);
+        }
+
+        document.querySelectorAll(`.choice-btn[data-subtest="4"][data-item="${itemId}"]`)
+          .forEach(b => b.classList.remove('selected'));
+
+        hidden.value.split('').forEach(v => {
+          const selected = document.querySelector(`.choice-btn[data-subtest="4"][data-item="${itemId}"][data-value="${v}"]`);
+          if(selected) selected.classList.add('selected');
+        });
+      }
+
+      if(subtest === 'samoal'){
+        const hidden = document.getElementById(`samoal_answer_${itemId}`);
+        if(hidden) hidden.value = value;
+        document.querySelectorAll(`.choice-btn[data-subtest="samoal"][data-item="${itemId}"]`)
+          .forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+
+      if(subtest === 'coping'){
+        const hidden = document.getElementById(`coping_answer_${itemId}`);
+        if(hidden) hidden.value = value;
+        document.querySelectorAll(`.choice-btn[data-subtest="coping"][data-item="${itemId}"]`)
+          .forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+
+      if(subtest === 'emin'){
+        const hidden = document.getElementById(`emin_answer_${itemId}`);
+        if(hidden) hidden.value = value;
+        document.querySelectorAll(`.choice-btn[data-subtest="emin"][data-item="${itemId}"]`)
+          .forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+    });
+
+    document.getElementById('subtest4Start').addEventListener('click', startSubtest4);
+    document.getElementById('subtest4FinishActive').addEventListener('click', () => completeSubtest4('manual_finish'));
+    document.getElementById('subtest4Finish').addEventListener('click', () => showScreen('screen-samoal-intro'));
+
+    document.addEventListener('click', (event) => {
+      if(event.target && event.target.id === 'downloadXlsx'){
+        downloadResultsXlsx();
+      }
+    });
+  </script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</body>
+</html>
